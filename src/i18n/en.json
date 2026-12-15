@@ -1,0 +1,257 @@
+{
+  "brand": {
+    "name": "SMARTTECH",
+    "subtitle": "Hardware Sales & Certified Service Center"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "services": "Services",
+    "bookService": "Book Repair",
+    "trackRepair": "Track Repair",
+    "about": "About Us",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "portal": "Staff & Customer Portal",
+    "language": "Language",
+    "theme": "Theme",
+    "compare": "Compare",
+    "menu": "Menu"
+  },
+  "common": {
+    "searchPlaceholder": "Search laptops, desktops, printers, parts...",
+    "viewAll": "View All",
+    "learnMore": "Learn More",
+    "bookNow": "Book Service",
+    "enquireNow": "Request Quote",
+    "inStock": "In Stock",
+    "lowStock": "Low Stock",
+    "outOfStock": "Out of Stock",
+    "warranty": "Warranty",
+    "months": "Months",
+    "days": "Days",
+    "loading": "Loading...",
+    "noResults": "No matching items found",
+    "resetFilters": "Reset Filters",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "cancel": "Cancel",
+    "close": "Close",
+    "copied": "Copied to clipboard",
+    "offlineBanner": "You are currently offline. Drafts are saved locally and will sync when online.",
+    "backToProducts": "Back to Product Catalogue",
+    "allCategories": "All Categories",
+    "allBrands": "All Brands",
+    "priceRange": "Price Range",
+    "availability": "Availability",
+    "specifications": "Technical Specifications",
+    "relatedProducts": "Related Hardware",
+    "compareProducts": "Compare Products",
+    "addToCompare": "Compare",
+    "removeFromCompare": "Added to Compare",
+    "estimatedTime": "Est. Turnaround",
+    "estimatedPrice": "Est. Price",
+    "gstIncluded": "Prices inclusive of applicable GST documentation"
+  },
+  "home": {
+    "introBadge": "Enterprise IT Infrastructure & Chip-Level Lab",
+    "introTitle": "One Unified Platform for Hardware Sales, Repairs & Lifecycle Support",
+    "introDesc": "From flagship business laptops and custom workstations to certified chip-level motherboard repairs and annual maintenance contracts, SMARTTECH delivers transparent diagnostics, genuine parts, and verifiable warranties.",
+    "salesDivisionsTitle": "Hardware Sales Divisions",
+    "salesDivisionsSubtitle": "Authorized multi-brand hardware backed by GST billing, serial tracking, and store warranty.",
+    "divisions": {
+      "laptops": {
+        "title": "Laptop Sales",
+        "desc": "Business ultrabooks, developer workstations, and creator laptops from Lenovo, Dell, HP, and Apple."
+      },
+      "desktops": {
+        "title": "Desktop Sales",
+        "desc": "Custom-built CAD/AI towers, compact mini PCs, and enterprise All-in-One systems."
+      },
+      "printers": {
+        "title": "Printer Sales",
+        "desc": "High-yield EcoTank, laser multifunction, and thermal POS receipt printers for offices."
+      },
+      "accessories": {
+        "title": "Computer Accessories",
+        "desc": "NVMe SSDs, DDR5 RAM, ergonomic monitors, mechanical keyboards, UPS, and networking gear."
+      }
+    },
+    "repairDivisionsTitle": "Certified Repair & Service Lab",
+    "repairDivisionsSubtitle": "Structured 13-stage workflow with upfront repair estimates and customer approval before work begins.",
+    "repairCards": {
+      "laptop": {
+        "title": "Laptop Repair Services",
+        "desc": "Screen & hinge replacement, battery & keyboard swaps, liquid spill recovery, and BGA motherboard repair."
+      },
+      "desktop": {
+        "title": "Desktop Repair Services",
+        "desc": "PSU & GPU diagnostics, BIOS recovery, thermal optimization, and custom workstation upgrades."
+      },
+      "printer": {
+        "title": "Printer Repair Services",
+        "desc": "Printhead unclogging, fuser & roller replacement, paper-jam calibration, and toner servicing."
+      }
+    },
+    "featuredTitle": "Featured Hardware",
+    "featuredSubtitle": "Handpicked laptops, workstations, printers, and components ready for immediate dispatch.",
+    "offersTitle": "Special Offers & Bundles",
+    "offersSubtitle": "Limited-period pricing on enterprise hardware and upgrade kits.",
+    "whyTitle": "Why Businesses & Creators Choose SMARTTECH",
+    "whySubtitle": "Built on transparent diagnostics, traceable inventory, and zero hidden charges.",
+    "whyItems": {
+      "diagnostics": {
+        "title": "Upfront Estimate Approval",
+        "desc": "Every repair receives an itemized parts + labor estimate. Work starts only after your approval."
+      },
+      "parts": {
+        "title": "100% Genuine Serialized Parts",
+        "desc": "Every SSD, RAM module, battery, and motherboard component is tracked by serial number."
+      },
+      "tracking": {
+        "title": "Live Ticket & Token Tracking",
+        "desc": "Track all 13 repair stages anytime with your unique ticket ID and private verification token."
+      },
+      "warranty": {
+        "title": "Digital Service Warranty",
+        "desc": "Automated warranty certificates on repairs and hardware with instant invoice retrieval."
+      }
+    },
+    "testimonialsTitle": "Trusted by Teams & Professionals",
+    "testimonialsSubtitle": "Verified feedback from retail buyers and corporate AMC clients.",
+    "ctaTitle": "Need Urgent Device Diagnostics or Bulk IT Procurement?",
+    "ctaDesc": "Book a repair ticket online in 60 seconds or request a customized GST hardware quotation.",
+    "ctaBook": "Book a Repair Ticket",
+    "ctaTrack": "Track Existing Ticket"
+  },
+  "products": {
+    "title": "Product Catalogue",
+    "subtitle": "Explore enterprise laptops, custom desktops, printers, internal components, and accessories.",
+    "searchLabel": "Search products by name, SKU, or brand",
+    "inStockOnly": "In stock only",
+    "sortBy": "Sort by",
+    "sortFeatured": "Featured",
+    "sortPriceAsc": "Price: Low to High",
+    "sortPriceDesc": "Price: High to Low",
+    "enquiryTitle": "Product Enquiry & Quote Request",
+    "enquirySubtitle": "Get bulk pricing, GST invoice details, or custom RAM/SSD configuration quotes.",
+    "enquirySuccess": "Enquiry submitted! Our sales team will reach out shortly with availability and GST quote."
+  },
+  "services": {
+    "title": "IT Repair & Technical Services",
+    "subtitle": "Comprehensive multi-brand hardware repair, data recovery, upgrades, and Annual Maintenance Contracts.",
+    "bookThisService": "Book This Service",
+    "warrantyIncluded": "Service Warranty Included"
+  },
+  "booking": {
+    "title": "Book a Service Request",
+    "subtitle": "Register your laptop, desktop, or printer for inspection. You will receive a unique ticket ID and verification token immediately.",
+    "customerSection": "Customer Contact Details",
+    "deviceSection": "Device & Condition Details",
+    "issueSection": "Issue & Delivery Preferences",
+    "fields": {
+      "customerName": "Full Name",
+      "customerPhone": "Phone Number",
+      "customerEmail": "Email Address (Optional)",
+      "deviceCategory": "Device Category",
+      "deviceBrand": "Device Brand",
+      "deviceModel": "Model Name / Number",
+      "serialNumber": "Serial Number / Service Tag (Optional)",
+      "accessoriesReceived": "Accessories Included (e.g., Charger, Bag)",
+      "physicalCondition": "Physical Condition (e.g., Minor scratches on lid)",
+      "reportedIssue": "Reported Issue / Symptoms",
+      "customerNotes": "Additional Notes / Data Backup Instructions",
+      "expectedDeliveryDate": "Preferred Delivery Date (Optional)"
+    },
+    "successTitle": "Service Ticket Created Successfully",
+    "successDesc": "Keep your ticket number and verification token safe to track repair progress privately.",
+    "ticketLabel": "Ticket Number",
+    "tokenLabel": "Verification Token",
+    "trackNow": "Track This Ticket Now"
+  },
+  "tracking": {
+    "title": "Live Repair Tracking",
+    "subtitle": "Enter your unique service ticket number and verification token (or last 4 digits of your registered phone) to view real-time repair progress.",
+    "ticketPlaceholder": "e.g., SRV-2026-000001",
+    "verificationPlaceholder": "6-char token or last 4 phone digits",
+    "ticketLabel": "Service Ticket Number",
+    "verificationLabel": "Verification Token / Last 4 Phone Digits",
+    "searchButton": "Track Repair Status",
+    "notFound": "No matching service ticket found. Please verify your ticket number and token.",
+    "timelineTitle": "Service Workflow History",
+    "deviceSummary": "Device Summary",
+    "privacyNotice": "For customer privacy, personal contact details are masked in public ticket lookup."
+  },
+  "about": {
+    "title": "About SMARTTECH",
+    "subtitle": "Engineering reliability across hardware retail, chip-level repair labs, and enterprise IT support."
+  },
+  "contact": {
+    "title": "Contact Our Store & Service Lab",
+    "subtitle": "Reach our sales desk for hardware quotes or our service engineers for technical diagnostics.",
+    "formTitle": "Send Us a Message",
+    "successMessage": "Message received! Our team will respond within 2 business hours."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Answers about hardware warranties, repair estimation, data privacy, and GST billing."
+  },
+  "footer": {
+    "quickLinks": "Platform",
+    "divisions": "Hardware & Services",
+    "support": "Support & Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "rights": "All rights reserved."
+  },
+  "auth": {
+    "signInTitle": "Sign In to SMARTTECH",
+    "signInSubtitle": "Access your customer portal, repair history, or staff operations workspace.",
+    "registerTitle": "Create Customer Account",
+    "registerSubtitle": "Manage your devices, repair approvals, warranties, and GST invoices.",
+    "emailLabel": "Email Address",
+    "passwordLabel": "Password",
+    "confirmPasswordLabel": "Confirm Password",
+    "forgotPassword": "Forgot password?",
+    "signInButton": "Sign In",
+    "signOut": "Sign Out",
+    "noAccount": "New to SMARTTECH?",
+    "createAccount": "Create Account",
+    "alreadyHaveAccount": "Already have an account?",
+    "welcomeBack": "Welcome back",
+    "registerSuccess": "Account created successfully"
+  },
+  "portal": {
+    "customerBadge": "Customer Portal",
+    "welcome": "Welcome",
+    "overview": "Overview",
+    "profileAddresses": "Profile & Addresses",
+    "devices": "My Devices",
+    "repairsWarranties": "Repairs & Warranties",
+    "ordersSupport": "Orders & Support"
+  },
+  "admin": {
+    "title": "Enterprise Admin & Analytics Dashboard",
+    "subtitle": "Real-time database metrics, financial/GST reports, dynamic CMS, and RBAC audit logs.",
+    "tabs": {
+      "analytics": "Analytics",
+      "reports": "Reports & GST",
+      "cms": "CMS & Settings",
+      "security": "Permissions & Audit"
+    },
+    "kpi": {
+      "totalSales": "Total Sales",
+      "todaySales": "Today's Sales",
+      "monthlyRevenue": "Monthly Revenue",
+      "estimatedProfit": "Estimated Profit",
+      "pendingServices": "Pending Service Requests",
+      "activeRepairs": "Active Repairs",
+      "completedRepairs": "Completed Repairs",
+      "pendingApprovals": "Pending Customer Approvals",
+      "totalCustomers": "Total Customers",
+      "totalProducts": "Total Products",
+      "lowStock": "Low-Stock Products",
+      "outstandingPayments": "Outstanding Payments"
+    }
+  }
+}

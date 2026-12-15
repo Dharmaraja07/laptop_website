@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%; /* Soft Neutral #F8FAFC */
+    --foreground: 222 47% 11%; /* Deep Slate #0F172A */
+
+    --card: 0 0% 100%; /* Pure White #FFFFFF */
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --surface-secondary: 210 40% 96.1%; /* #F1F5F9 */
+    --surface-hover: 210 40% 96.1%; /* #F1F5F9 */
+    --surface-elevated: 0 0% 100%; /* #FFFFFF */
+
+    --text-secondary: 215 19% 35%; /* #475569 */
+    --text-muted: 215 20% 65%; /* #94A3B8 */
+
+    --primary: 221 83% 53%; /* Electric Blue #2563EB */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 224 76% 48%; /* Brand 700 #1D4ED8 */
+
+    --secondary: 221 83% 53%; /* Electric Blue #2563EB */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 262 83% 58%; /* Violet Accent #7C3AED */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96.1%; /* #F1F5F9 */
+    --muted-foreground: 215 19% 35%; /* #475569 */
+
+    --destructive: 0 72% 51%; /* Danger #DC2626 */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%; /* Success #16A34A */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 95% 44%; /* Warning #D97706 */
+    --warning-foreground: 0 0% 100%;
+
+    --info: 192 91% 36%; /* Info #0891B2 */
+    --info-foreground: 0 0% 100%;
+
+    --violet: 262 83% 58%; /* Violet Accent #7C3AED */
+    --violet-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%; /* #E2E8F0 */
+    --border-strong: 213 27% 84%; /* #CBD5E1 */
+    --input: 213 27% 84%; /* #CBD5E1 */
+    --ring: 221 83% 53%; /* #2563EB */
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 223 53% 7%; /* Midnight #080D1A */
+    --foreground: 210 40% 98%; /* #F8FAFC */
+
+    --card: 221 39% 11%; /* Surface #111827 */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 221 39% 11%; /* #111827 */
+    --popover-foreground: 210 40% 98%;
+
+    --surface-secondary: 220 39% 15%; /* #172033 */
+    --surface-hover: 220 39% 15%; /* #172033 */
+    --surface-elevated: 217 33% 17%; /* #1E293B */
+
+    --text-secondary: 213 27% 84%; /* #CBD5E1 */
+    --text-muted: 215 20% 65%; /* #94A3B8 */
+
+    --primary: 213 94% 68%; /* Brand 400 #60A5FA */
+    --primary-foreground: 223 53% 7%; /* #080D1A */
+    --primary-hover: 212 96% 78%; /* Brand 300 #93C5FD */
+
+    --secondary: 213 94% 68%; /* #60A5FA */
+    --secondary-foreground: 223 53% 7%; /* #080D1A */
+
+    --accent: 262 83% 65%; /* Violet Accent */
+    --accent-foreground: 210 40% 98%;
+
+    --muted: 220 39% 15%; /* #172033 */
+    --muted-foreground: 213 27% 84%; /* #CBD5E1 */
+
+    --destructive: 0 72% 51%; /* #DC2626 */
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 76% 36%; /* #16A34A */
+    --success-foreground: 210 40% 98%;
+
+    --warning: 32 95% 44%; /* #D97706 */
+    --warning-foreground: 210 40% 98%;
+
+    --info: 192 91% 36%; /* #0891B2 */
+    --info-foreground: 210 40% 98%;
+
+    --violet: 262 83% 65%; /* #7C3AED */
+    --violet-foreground: 210 40% 98%;
+
+    --border: 216 32% 22%; /* #263449 */
+    --border-strong: 215 25% 27%; /* #334155 */
+    --input: 215 25% 27%; /* #334155 */
+    --ring: 213 94% 68%; /* #60A5FA */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bg-grid-architectural {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-dot-matrix {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .surface-glass {
+    @apply bg-card/85 backdrop-blur-xl border border-border/80;
+  }
+
+  .surface-hero-glow {
+    background:
+      radial-gradient(60% 50% at 80% 10%, rgba(37, 99, 235, 0.12), transparent 70%),
+      radial-gradient(50% 45% at 15% 85%, rgba(124, 58, 237, 0.08), transparent 70%);
+  }
+
+  .dark .surface-hero-glow {
+    background:
+      radial-gradient(60% 50% at 80% 10%, rgba(96, 165, 250, 0.16), transparent 70%),
+      radial-gradient(50% 45% at 15% 85%, rgba(124, 58, 237, 0.12), transparent 70%);
+  }
+
+  .bg-gradient-primary {
+    background-image: linear-gradient(120deg, #1e3a8a, #2563eb, #60a5fa);
+  }
+
+  .bg-gradient-hero-dark {
+    background-image: linear-gradient(120deg, #080d1a, #172554, #312e81);
+  }
+
+  .bg-gradient-hero-light {
+    background-image: linear-gradient(120deg, #eff6ff, #e0e7ff, #f5f3ff);
+  }
+
+  .bg-gradient-accent {
+    background-image: linear-gradient(120deg, #2563eb, #7c3aed);
+  }
+
+  .animate-marquee {
+    animation: smarttech-marquee 32s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-float-slow {
+    animation: smarttech-float 7s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: smarttech-float 9s ease-in-out 1.5s infinite;
+  }
+
+  .animate-shimmer-sweep {
+    animation: smarttech-shimmer 3.8s ease-in-out infinite;
+  }
+
+  .animate-scan-line {
+    animation: smarttech-scan 4s ease-in-out infinite;
+  }
+}
+
+@keyframes smarttech-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes smarttech-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.2deg);
+  }
+}
+
+@keyframes smarttech-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes smarttech-scan {
+  0%,
+  100% {
+    transform: translateY(-10%);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(110%);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
