@@ -210,15 +210,24 @@ export function ProductDetailPage() {
           </div>
 
           {/* Price Block */}
-          <div className="rounded-2xl border border-border/80 bg-gradient-to-br from-card to-muted/30 p-5 shadow-card">
+          <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-br from-card to-surface-secondary/70 p-5 shadow-card dark:border-white/[0.08] dark:from-[#151D2D] dark:to-[#101624]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00D4FF]/50 to-transparent"
+            />
             <div className="flex flex-wrap items-baseline gap-3">
               <span className="font-display text-3xl font-extrabold tabular-nums text-foreground">
                 {formatCurrency(displayPrice)}
               </span>
               {product.compareAtPrice && product.compareAtPrice > displayPrice && (
-                <span className="text-base text-muted-foreground line-through tabular-nums">
-                  {formatCurrency(product.compareAtPrice)}
-                </span>
+                <>
+                  <span className="text-base text-muted-foreground line-through tabular-nums">
+                    {formatCurrency(product.compareAtPrice)}
+                  </span>
+                  <Badge variant="accent" className="font-mono">
+                    Save {Math.round(((product.compareAtPrice - displayPrice) / product.compareAtPrice) * 100)}%
+                  </Badge>
+                </>
               )}
               <Badge variant="outline">GST {product.taxRate}%</Badge>
             </div>

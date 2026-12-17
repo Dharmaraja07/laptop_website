@@ -27,12 +27,12 @@ export function CompareBarAndDialog() {
 
   return (
     <>
-      <div className="fixed bottom-20 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full border border-brand-800/70 bg-brand-950/95 px-4 py-2 text-white shadow-elevated backdrop-blur-xl sm:bottom-6">
-        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500/20">
-          <GitCompare className="h-3.5 w-3.5 text-brand-300" />
+      <div className="fixed bottom-20 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/[0.12] bg-[#080B12]/95 px-4 py-2 text-white shadow-elevated backdrop-blur-2xl sm:bottom-6">
+        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#397BFF]/20">
+          <GitCompare className="h-3.5 w-3.5 text-[#00D4FF]" />
         </div>
         <span className="whitespace-nowrap text-xs font-medium sm:text-sm">
-          {t('common.compareProducts')} <span className="font-mono text-brand-300">({items.length}/3)</span>
+          {t('common.compareProducts')} <span className="font-mono text-[#00D4FF]">({items.length}/3)</span>
         </span>
         <Button
           type="button"

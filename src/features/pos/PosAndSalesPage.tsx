@@ -15,6 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -342,17 +343,15 @@ export function PosAndSalesPage() {
 
   return (
     <div className="container space-y-7 py-10 sm:py-12">
-      <div className="flex flex-col justify-between gap-4 border-b border-border/70 pb-6 sm:flex-row sm:items-center">
-        <div className="space-y-1.5">
-          <Badge variant="secondary">Point of Sale &amp; Billing</Badge>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-            POS Terminal &amp; Sales History
-          </h1>
-        </div>
-        <Button asChild variant="outline" size="sm">
-          <Link to="/admin/services">Service Center Desk</Link>
-        </Button>
-      </div>
+      <PageHeader
+        badge={<Badge variant="secondary">Point of Sale &amp; Billing</Badge>}
+        title="POS Terminal & Sales History"
+        actions={
+          <Button asChild variant="outline" size="sm">
+            <Link to="/admin/services">Service Center Desk</Link>
+          </Button>
+        }
+      />
 
       {/* Sales Staff Real-Data Summary Strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

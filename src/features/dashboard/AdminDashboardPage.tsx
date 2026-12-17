@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -193,46 +194,45 @@ export function AdminDashboardPage() {
 
   return (
     <div className="container space-y-7 py-10 sm:py-12">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-border/70 pb-6 lg:flex-row lg:items-center">
-        <div className="space-y-1.5">
-          <Badge variant="secondary">{user ? ROLE_LABELS[user.role] : 'Admin'}</Badge>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{t('admin.title')}</h1>
-          <p className="text-sm text-muted-foreground">{t('admin.subtitle')}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="secondary" size="sm">
-            <Link to="/admin/services">
-              <Wrench className="h-4 w-4" />
-              Service Center
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/sales">
-              <ShoppingCart className="h-4 w-4" />
-              POS Terminal
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm">
-            <Link to="/inventory">
-              <Boxes className="h-4 w-4" />
-              Inventory &amp; POs
-            </Link>
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={async () => {
-              await signOut();
-              navigate('/login');
-            }}
-          >
-            <LogOut className="h-4 w-4" />
-            {t('auth.signOut')}
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        badge={<Badge variant="secondary">{user ? ROLE_LABELS[user.role] : 'Admin'}</Badge>}
+        title={t('admin.title')}
+        subtitle={t('admin.subtitle')}
+        actions={
+          <>
+            <Button asChild variant="secondary" size="sm">
+              <Link to="/admin/services">
+                <Wrench className="h-4 w-4" />
+                Service Center
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/sales">
+                <ShoppingCart className="h-4 w-4" />
+                POS Terminal
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/inventory">
+                <Boxes className="h-4 w-4" />
+                Inventory &amp; POs
+              </Link>
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={async () => {
+                await signOut();
+                navigate('/login');
+              }}
+            >
+              <LogOut className="h-4 w-4" />
+              {t('auth.signOut')}
+            </Button>
+          </>
+        }
+      />
 
       {/* Date Filter Bar */}
       <Card>

@@ -24,9 +24,9 @@ interface AdminAnalyticsChartsProps {
 
 const tooltipStyle = {
   backgroundColor: 'hsl(var(--popover))',
-  border: '1px solid hsl(var(--border))',
+  border: '1px solid rgba(255, 255, 255, 0.1)',
   borderRadius: '12px',
-  boxShadow: '0 12px 32px -6px rgba(11, 17, 32, 0.16)',
+  boxShadow: '0 16px 36px -8px rgba(0, 0, 0, 0.5)',
   fontSize: '12px',
   color: 'hsl(var(--popover-foreground))',
 };
@@ -53,12 +53,12 @@ export function AdminAnalyticsCharts({
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={monthlyRevenueSeries}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
-              <XAxis dataKey="month" fontSize={11} tickLine={false} axisLine={false} />
-              <YAxis fontSize={11} tickLine={false} axisLine={false} tickFormatter={formatCompactInr} />
+              <XAxis dataKey="month" fontSize={11} stroke="#A5B0C2" tickLine={false} axisLine={false} />
+              <YAxis fontSize={11} stroke="#A5B0C2" tickLine={false} axisLine={false} tickFormatter={formatCompactInr} />
               <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'hsl(var(--muted) / 0.45)' }} />
               <Legend wrapperStyle={{ fontSize: '12px' }} />
-              <Bar dataKey="productSales" name="Product Sales" fill="#2563EB" radius={[6, 6, 0, 0]} />
-              <Bar dataKey="serviceRev" name="Service Revenue" fill="#0891B2" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="productSales" name="Product Sales" fill="#397BFF" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="serviceRev" name="Service Revenue" fill="#00D4FF" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -72,10 +72,10 @@ export function AdminAnalyticsCharts({
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={serviceStatusSeries}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
-              <XAxis dataKey="status" fontSize={10} tickLine={false} axisLine={false} />
-              <YAxis allowDecimals={false} fontSize={11} tickLine={false} axisLine={false} />
+              <XAxis dataKey="status" fontSize={10} stroke="#A5B0C2" tickLine={false} axisLine={false} />
+              <YAxis allowDecimals={false} fontSize={11} stroke="#A5B0C2" tickLine={false} axisLine={false} />
               <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'hsl(var(--muted) / 0.45)' }} />
-              <Bar dataKey="count" name="Tickets" fill="#2563EB" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="count" name="Tickets" fill="#397BFF" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -89,10 +89,10 @@ export function AdminAnalyticsCharts({
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={categoryPerformanceSeries}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
-              <XAxis dataKey="category" fontSize={10} interval={0} tickLine={false} axisLine={false} />
-              <YAxis fontSize={11} tickLine={false} axisLine={false} tickFormatter={formatCompactInr} />
+              <XAxis dataKey="category" fontSize={10} stroke="#A5B0C2" interval={0} tickLine={false} axisLine={false} />
+              <YAxis fontSize={11} stroke="#A5B0C2" tickLine={false} axisLine={false} tickFormatter={formatCompactInr} />
               <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'hsl(var(--muted) / 0.45)' }} />
-              <Bar dataKey="stockValue" name="Cost Valuation (₹)" fill="#7C3AED" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="stockValue" name="Cost Valuation (₹)" fill="#00D4FF" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -106,12 +106,12 @@ export function AdminAnalyticsCharts({
           <ResponsiveContainer width="100%" height={230}>
             <BarChart data={techPerformanceSeries}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.6} />
-              <XAxis dataKey="name" fontSize={11} tickLine={false} axisLine={false} />
-              <YAxis allowDecimals={false} fontSize={11} tickLine={false} axisLine={false} />
+              <XAxis dataKey="name" fontSize={11} stroke="#A5B0C2" tickLine={false} axisLine={false} />
+              <YAxis allowDecimals={false} fontSize={11} stroke="#A5B0C2" tickLine={false} axisLine={false} />
               <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'hsl(var(--muted) / 0.45)' }} />
               <Legend wrapperStyle={{ fontSize: '12px' }} />
-              <Bar dataKey="assigned" name="Assigned" fill="#2563EB" radius={[6, 6, 0, 0]} />
-              <Bar dataKey="completed" name="Completed / Ready" fill="#16A34A" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="assigned" name="Assigned" fill="#397BFF" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="completed" name="Completed / Ready" fill="#10B981" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

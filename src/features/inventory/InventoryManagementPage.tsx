@@ -16,6 +16,7 @@ import {
   Truck,
   XCircle,
 } from 'lucide-react';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -174,24 +175,22 @@ export function InventoryManagementPage() {
 
   return (
     <div className="container space-y-7 py-10 sm:py-12">
-      <div className="flex flex-col justify-between gap-4 border-b border-border/70 pb-6 sm:flex-row sm:items-center">
-        <div className="space-y-1.5">
-          <Badge variant="secondary">Inventory &amp; Procurement</Badge>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-            Inventory, Serial Numbers &amp; Purchases
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={() => setAdjustOpen(true)}>
-            <ArrowLeftRight className="h-4 w-4" />
-            Adjust / Transfer
-          </Button>
-          <Button type="button" variant="secondary" size="sm" onClick={() => setAddProdOpen(true)}>
-            <Plus className="h-4 w-4" />
-            Add Product
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        badge={<Badge variant="secondary">Inventory &amp; Procurement</Badge>}
+        title="Inventory, Serial Numbers & Purchases"
+        actions={
+          <>
+            <Button type="button" variant="outline" size="sm" onClick={() => setAdjustOpen(true)}>
+              <ArrowLeftRight className="h-4 w-4" />
+              Adjust / Transfer
+            </Button>
+            <Button type="button" variant="secondary" size="sm" onClick={() => setAddProdOpen(true)}>
+              <Plus className="h-4 w-4" />
+              Add Product
+            </Button>
+          </>
+        }
+      />
 
       {/* KPI Strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

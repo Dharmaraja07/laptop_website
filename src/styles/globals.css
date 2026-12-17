@@ -4,107 +4,108 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%; /* Soft Neutral #F8FAFC */
-    --foreground: 222 47% 11%; /* Deep Slate #0F172A */
+    --background: 215 35% 98%;
+    --foreground: 222 38% 10%;
 
-    --card: 0 0% 100%; /* Pure White #FFFFFF */
-    --card-foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 38% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 222 38% 10%;
 
-    --surface-secondary: 210 40% 96.1%; /* #F1F5F9 */
-    --surface-hover: 210 40% 96.1%; /* #F1F5F9 */
-    --surface-elevated: 0 0% 100%; /* #FFFFFF */
+    --surface-secondary: 215 32% 95%;
+    --surface-hover: 215 30% 93%;
+    --surface-elevated: 0 0% 100%;
 
-    --text-secondary: 215 19% 35%; /* #475569 */
-    --text-muted: 215 20% 65%; /* #94A3B8 */
+    --text-secondary: 217 20% 36%;
+    --text-muted: 217 16% 52%;
 
-    --primary: 221 83% 53%; /* Electric Blue #2563EB */
+    --primary: 220 100% 56%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 224 76% 48%; /* Brand 700 #1D4ED8 */
+    --primary-hover: 220 100% 48%;
 
-    --secondary: 221 83% 53%; /* Electric Blue #2563EB */
+    --secondary: 220 100% 56%;
     --secondary-foreground: 0 0% 100%;
 
-    --accent: 262 83% 58%; /* Violet Accent #7C3AED */
+    --accent: 190 95% 42%;
     --accent-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%; /* #F1F5F9 */
-    --muted-foreground: 215 19% 35%; /* #475569 */
+    --muted: 215 30% 95%;
+    --muted-foreground: 217 20% 36%;
 
-    --destructive: 0 72% 51%; /* Danger #DC2626 */
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 76% 36%; /* Success #16A34A */
+    --success: 152 72% 38%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 32 95% 44%; /* Warning #D97706 */
+    --warning: 32 95% 44%;
     --warning-foreground: 0 0% 100%;
 
-    --info: 192 91% 36%; /* Info #0891B2 */
+    --info: 190 95% 42%;
     --info-foreground: 0 0% 100%;
 
-    --violet: 262 83% 58%; /* Violet Accent #7C3AED */
+    --violet: 258 88% 62%;
     --violet-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%; /* #E2E8F0 */
-    --border-strong: 213 27% 84%; /* #CBD5E1 */
-    --input: 213 27% 84%; /* #CBD5E1 */
-    --ring: 221 83% 53%; /* #2563EB */
+    --border: 215 26% 88%;
+    --border-strong: 215 24% 80%;
+    --input: 215 24% 82%;
+    --ring: 220 100% 56%;
 
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 223 53% 7%; /* Midnight #080D1A */
-    --foreground: 210 40% 98%; /* #F8FAFC */
+    /* FUTURISTIC TECHNOLOGY EXPERIENCE Palette */
+    --background: 222 38% 5%; /* #080B12 */
+    --foreground: 0 0% 100%; /* #FFFFFF */
 
-    --card: 221 39% 11%; /* Surface #111827 */
-    --card-foreground: 210 40% 98%;
+    --card: 220 36% 13%; /* #151D2D */
+    --card-foreground: 0 0% 100%; /* #FFFFFF */
 
-    --popover: 221 39% 11%; /* #111827 */
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 36% 13%; /* #151D2D */
+    --popover-foreground: 0 0% 100%; /* #FFFFFF */
 
-    --surface-secondary: 220 39% 15%; /* #172033 */
-    --surface-hover: 220 39% 15%; /* #172033 */
-    --surface-elevated: 217 33% 17%; /* #1E293B */
+    --surface-secondary: 222 38% 10%; /* #101624 */
+    --surface-hover: 220 34% 17%; /* #1D273B */
+    --surface-elevated: 220 35% 15%; /* #192235 */
 
-    --text-secondary: 213 27% 84%; /* #CBD5E1 */
-    --text-muted: 215 20% 65%; /* #94A3B8 */
+    --text-secondary: 217 20% 70%; /* #A5B0C2 */
+    --text-muted: 217 18% 58%;
 
-    --primary: 213 94% 68%; /* Brand 400 #60A5FA */
-    --primary-foreground: 223 53% 7%; /* #080D1A */
-    --primary-hover: 212 96% 78%; /* Brand 300 #93C5FD */
+    --primary: 220 100% 61%; /* #397BFF */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF */
+    --primary-hover: 220 100% 67%; /* #578FFF */
 
-    --secondary: 213 94% 68%; /* #60A5FA */
-    --secondary-foreground: 223 53% 7%; /* #080D1A */
+    --secondary: 220 100% 61%; /* #397BFF */
+    --secondary-foreground: 0 0% 100%;
 
-    --accent: 262 83% 65%; /* Violet Accent */
-    --accent-foreground: 210 40% 98%;
+    --accent: 190 100% 50%; /* #00D4FF */
+    --accent-foreground: 222 38% 5%; /* #080B12 */
 
-    --muted: 220 39% 15%; /* #172033 */
-    --muted-foreground: 213 27% 84%; /* #CBD5E1 */
+    --muted: 222 38% 10%; /* #101624 */
+    --muted-foreground: 217 20% 70%; /* #A5B0C2 */
 
-    --destructive: 0 72% 51%; /* #DC2626 */
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --success: 142 76% 36%; /* #16A34A */
-    --success-foreground: 210 40% 98%;
+    --success: 152 72% 45%;
+    --success-foreground: 222 38% 5%;
 
-    --warning: 32 95% 44%; /* #D97706 */
-    --warning-foreground: 210 40% 98%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 38% 5%;
 
-    --info: 192 91% 36%; /* #0891B2 */
-    --info-foreground: 210 40% 98%;
+    --info: 190 100% 50%; /* #00D4FF */
+    --info-foreground: 222 38% 5%;
 
-    --violet: 262 83% 65%; /* #7C3AED */
-    --violet-foreground: 210 40% 98%;
+    --violet: 258 90% 68%;
+    --violet-foreground: 0 0% 100%;
 
-    --border: 216 32% 22%; /* #263449 */
-    --border-strong: 215 25% 27%; /* #334155 */
-    --input: 215 25% 27%; /* #334155 */
-    --ring: 213 94% 68%; /* #60A5FA */
+    --border: 220 24% 19%; /* subtle ~8% white over #151D2D */
+    --border-strong: 220 24% 26%;
+    --input: 220 25% 22%;
+    --ring: 220 100% 61%; /* #397BFF */
   }
 }
 
@@ -120,7 +121,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans overflow-x-hidden;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
@@ -137,52 +138,100 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .border-hairline {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
   .bg-grid-architectural {
     background-image:
-      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(to right, rgba(57, 123, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(57, 123, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(to right, rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
   }
 
   .bg-dot-matrix {
-    background-image: radial-gradient(hsl(var(--foreground) / 0.12) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(0, 212, 255, 0.22) 1px, transparent 1px);
     background-size: 18px 18px;
   }
 
+  .robotic-chamfer {
+    clip-path: polygon(
+      14px 0,
+      100% 0,
+      100% calc(100% - 14px),
+      calc(100% - 14px) 100%,
+      0 100%,
+      0 14px
+    );
+  }
+
+  .robotic-chamfer-sm {
+    clip-path: polygon(
+      8px 0,
+      100% 0,
+      100% calc(100% - 8px),
+      calc(100% - 8px) 100%,
+      0 100%,
+      0 8px
+    );
+  }
+
+  .robotic-hud-frame {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(21, 29, 45, 0.92) 0%, rgba(11, 16, 28, 0.96) 100%);
+    border: 1px solid rgba(57, 123, 255, 0.24);
+    box-shadow:
+      inset 0 1px 0 0 rgba(0, 212, 255, 0.14),
+      0 20px 50px -14px rgba(0, 0, 0, 0.72);
+  }
+
   .surface-glass {
-    @apply bg-card/85 backdrop-blur-xl border border-border/80;
+    @apply bg-card/80 backdrop-blur-2xl border border-border/80 dark:border-white/[0.08];
+  }
+
+  .surface-tech-panel {
+    @apply rounded-2xl border border-border/80 bg-card/90 shadow-card backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#151D2D]/90 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_20px_50px_-14px_rgba(0,0,0,0.65)];
   }
 
   .surface-hero-glow {
     background:
-      radial-gradient(60% 50% at 80% 10%, rgba(37, 99, 235, 0.12), transparent 70%),
-      radial-gradient(50% 45% at 15% 85%, rgba(124, 58, 237, 0.08), transparent 70%);
+      radial-gradient(58% 50% at 78% 12%, rgba(57, 123, 255, 0.14), transparent 72%),
+      radial-gradient(48% 44% at 16% 86%, rgba(0, 212, 255, 0.09), transparent 72%);
   }
 
   .dark .surface-hero-glow {
     background:
-      radial-gradient(60% 50% at 80% 10%, rgba(96, 165, 250, 0.16), transparent 70%),
-      radial-gradient(50% 45% at 15% 85%, rgba(124, 58, 237, 0.12), transparent 70%);
+      radial-gradient(56% 48% at 76% 18%, rgba(57, 123, 255, 0.22), transparent 72%),
+      radial-gradient(44% 42% at 18% 82%, rgba(0, 212, 255, 0.12), transparent 72%);
   }
 
   .bg-gradient-primary {
-    background-image: linear-gradient(120deg, #1e3a8a, #2563eb, #60a5fa);
+    background-image: linear-gradient(120deg, #2563eb, #397bff, #00d4ff);
   }
 
   .bg-gradient-hero-dark {
-    background-image: linear-gradient(120deg, #080d1a, #172554, #312e81);
+    background-image: radial-gradient(circle at 22% 18%, rgba(57, 123, 255, 0.16), transparent 52%),
+      radial-gradient(circle at 82% 78%, rgba(0, 212, 255, 0.11), transparent 54%),
+      linear-gradient(160deg, #080b12 0%, #0d1322 52%, #101624 100%);
   }
 
   .bg-gradient-hero-light {
-    background-image: linear-gradient(120deg, #eff6ff, #e0e7ff, #f5f3ff);
+    background-image: linear-gradient(135deg, #f5f8ff 0%, #eef4ff 55%, #ecfeff 100%);
   }
 
   .bg-gradient-accent {
-    background-image: linear-gradient(120deg, #2563eb, #7c3aed);
+    background-image: linear-gradient(120deg, #397bff, #00d4ff);
+  }
+
+  .text-gradient-tech {
+    @apply bg-gradient-to-r from-[#397BFF] via-[#60A5FA] to-[#00D4FF] bg-clip-text text-transparent;
   }
 
   .animate-marquee {
-    animation: smarttech-marquee 32s linear infinite;
+    animation: smarttech-marquee 34s linear infinite;
   }
 
   .animate-marquee:hover {
@@ -198,11 +247,11 @@
   }
 
   .animate-shimmer-sweep {
-    animation: smarttech-shimmer 3.8s ease-in-out infinite;
+    animation: smarttech-shimmer 4s ease-in-out infinite;
   }
 
   .animate-scan-line {
-    animation: smarttech-scan 4s ease-in-out infinite;
+    animation: smarttech-scan 4.2s ease-in-out infinite;
   }
 }
 
@@ -221,7 +270,7 @@
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-10px) rotate(1.2deg);
+    transform: translateY(-9px) rotate(0.8deg);
   }
 }
 
@@ -243,7 +292,7 @@
   }
   50% {
     transform: translateY(110%);
-    opacity: 0.7;
+    opacity: 0.65;
   }
 }
 

@@ -8,7 +8,7 @@ interface BrandLogoProps {
 export function BrandLogo({ className, compact = false }: BrandLogoProps) {
   return (
     <div className={cn('inline-flex items-center gap-2.5', className)}>
-      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-950 via-brand-900 to-brand-600 shadow-[0_2px_8px_rgba(23,37,84,0.28),inset_0_1px_0_rgba(255,255,255,0.16)] ring-1 ring-white/10">
+      <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#080B12] via-[#151D2D] to-[#397BFF]/80 shadow-[0_2px_14px_rgba(57,123,255,0.32),inset_0_1px_0_rgba(255,255,255,0.18)] ring-1 ring-white/15">
         <svg
           width="22"
           height="22"
@@ -19,8 +19,8 @@ export function BrandLogo({ className, compact = false }: BrandLogoProps) {
         >
           <defs>
             <linearGradient id="st-screen-grad" x1="16" y1="16" x2="48" y2="42" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#93C5FD" />
-              <stop offset="100%" stopColor="#3B82F6" />
+              <stop offset="0%" stopColor="#00D4FF" />
+              <stop offset="100%" stopColor="#397BFF" />
             </linearGradient>
           </defs>
           <path
@@ -28,7 +28,7 @@ export function BrandLogo({ className, compact = false }: BrandLogoProps) {
             stroke="url(#st-screen-grad)"
             strokeWidth="4"
           />
-          <path d="M10 50H54" stroke="#3B82F6" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M10 50H54" stroke="#00D4FF" strokeWidth="4.5" strokeLinecap="round" />
           <path
             d="M25 29.5L30 34.5L40 23.5"
             stroke="#FFFFFF"
@@ -40,10 +40,10 @@ export function BrandLogo({ className, compact = false }: BrandLogoProps) {
       </div>
       {!compact && (
         <div className="flex flex-col leading-none">
-          <span className="font-display text-base font-extrabold tracking-tight text-foreground sm:text-lg">
-            SMART<span className="text-secondary">TECH</span>
+          <span className="font-display text-base font-bold tracking-tight text-foreground sm:text-lg">
+            SMART<span className="text-gradient-tech">TECH</span>
           </span>
-          <span className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:block">
+          <span className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:block">
             Sales &amp; Service Lab
           </span>
         </div>

@@ -10,12 +10,14 @@ import {
   Printer,
   Receipt,
   ShieldCheck,
+  Sparkles,
   Trash2,
   UserCheck,
   Wrench,
 } from 'lucide-react';
 import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { Link, useParams } from 'react-router-dom';
+import { AiProviderBadge } from '@/components/shared/AiProviderBadge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -50,6 +52,7 @@ import {
   type WarrantyClaimInput,
 } from '@/schemas/service';
 import { calculateEstimateTotals } from '@/services/servicePricing';
+import { suggestDiagnosisWithAi, type TechnicianCopilotResult } from '@/services/aiService';
 import type { SaleRecord } from '@/types/pos';
 import type { TicketPriority, WarrantyClaim } from '@/types/service';
 import { formatCurrency, formatDateTime } from '@/utils/format';
@@ -66,6 +69,8 @@ export function ServiceTicketWorkspacePage() {
   const [ticketPriority, setTicketPriority] = useState<TicketPriority>('normal');
   const [deliveryDate, setDeliveryDate] = useState('');
   const [serviceInvoiceSale, setServiceInvoiceSale] = useState<SaleRecord | null>(null);
+  const [copilotLoading, setCopilotLoading] = useState(false);
+  const [copilotResult, setCopilotResult] = useState<TechnicianCopilotResult | null>(null);
   const [claimUpdates, setClaimUpdates] = useState<
     Record<string, { status: WarrantyClaim['status']; resolutionNotes: string }>
   >({});
@@ -582,13 +587,71 @@ export function ServiceTicketWorkspacePage() {
             {/* Tab 1: Diagnosis */}
             <TabsContent value="diagnosis" className="space-y-4">
               <Card>
-                <CardHeader>
+                <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
                   <CardTitle className="flex items-center gap-2 text-base">
                     <Wrench className="h-4 w-4 text-secondary" />
                     Technical Diagnosis &amp; Repair Notes
                   </CardTitle>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={copilotLoading}
+                    onClick={async () => {
+                      setCopilotLoading(true);
+                      try {
+                        const res = await suggestDiagnosisWithAi({
+                          device: {
+                            category: ticket.device.category,
+                            brand: ticket.device.brand,
+                            model: ticket.device.model,
+                          },
+                          reportedIssue: ticket.reportedIssue,
+                          spareParts: spareParts.map((p) => ({ name: p.name, sku: p.sku })),
+                          locale: 'en',
+                        });
+                        setCopilotResult(res);
+                        if (!diagForm.getValues('findings')?.trim()) {
+                          diagForm.setValue('findings', res.findings);
+                        }
+                        if (!diagForm.getValues('recommendedAction')?.trim()) {
+                          diagForm.setValue('recommendedAction', res.recommendedAction);
+                        }
+                      } finally {
+                        setCopilotLoading(false);
+                      }
+                    }}
+                    className="border-[#397BFF]/35 text-[#397BFF] hover:bg-[#397BFF]/10"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {copilotLoading ? 'Analyzing...' : 'Draft Diagnosis (Free AI)'}
+                  </Button>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="space-y-4">
+                  {copilotResult ? (
+                    <div className="space-y-2 rounded-xl border border-[#397BFF]/25 bg-[#397BFF]/[0.05] p-3 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold text-foreground">
+                          Technician Diagnostic Checklist
+                        </span>
+                        <AiProviderBadge
+                          provider={copilotResult.provider}
+                          cached={copilotResult.cached}
+                        />
+                      </div>
+                      <ul className="list-disc space-y-0.5 pl-4 text-muted-foreground">
+                        {copilotResult.checklist.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ul>
+                      {copilotResult.suggestedParts.length > 0 ? (
+                        <p className="text-muted-foreground">
+                          <span className="font-semibold text-foreground">Relevant Inventory: </span>
+                          {copilotResult.suggestedParts.join(' • ')}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
                   <form
                     onSubmit={diagForm.handleSubmit((v) => diagnosisMutation.mutate(v))}
                     className="space-y-4"

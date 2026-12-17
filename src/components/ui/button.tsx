@@ -4,23 +4,23 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/utils/format';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
         default:
           'bg-primary text-primary-foreground shadow-subtle hover:bg-primary-hover hover:shadow-glow',
         secondary:
-          'bg-primary text-primary-foreground shadow-subtle hover:bg-primary-hover hover:shadow-glow',
+          'bg-gradient-to-r from-[#397BFF] to-[#2563EB] text-white shadow-subtle ring-1 ring-[#00D4FF]/25 hover:from-[#4C89FF] hover:to-[#397BFF] hover:shadow-glow',
         neutral:
-          'border border-border bg-surface-secondary text-foreground shadow-subtle hover:bg-surface-hover hover:border-border-strong',
+          'border border-border bg-surface-secondary text-foreground shadow-subtle hover:bg-surface-hover hover:border-border-strong dark:border-white/[0.08] dark:bg-[#101624]',
         accent:
-          'bg-accent text-accent-foreground shadow-subtle hover:bg-accent/90 hover:shadow-card',
+          'bg-[#00D4FF] text-[#080B12] font-bold shadow-subtle hover:bg-[#33DDFF] hover:shadow-cyan-glow',
         destructive:
           'bg-destructive text-destructive-foreground shadow-subtle hover:bg-destructive/90',
         outline:
-          'border border-border-strong bg-transparent text-foreground shadow-subtle hover:bg-surface-hover',
-        ghost: 'text-foreground hover:bg-surface-hover',
+          'border border-border-strong bg-transparent text-foreground shadow-subtle hover:bg-surface-hover hover:border-[#00D4FF]/50 dark:border-[#397BFF]/30 dark:bg-[#0D1322]/60 dark:hover:bg-[#397BFF]/10 dark:hover:border-[#00D4FF]/60',
+        ghost: 'text-foreground hover:bg-surface-hover dark:hover:bg-white/[0.06]',
         link: 'text-primary underline-offset-4 hover:underline active:scale-100',
       },
       size: {

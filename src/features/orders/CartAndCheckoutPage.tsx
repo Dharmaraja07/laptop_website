@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { QrCodeSvg } from '@/components/shared/DocumentBarcode';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -191,21 +192,16 @@ export function CartAndCheckoutPage() {
 
   return (
     <div className="container py-10 sm:py-14 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/70 pb-6">
-        <div className="space-y-1.5">
-          <Badge variant="secondary">Online Store Cart &amp; Checkout</Badge>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-            Shopping Cart &amp; Order Placement
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Place delivery or store-pickup orders using Cash, Cash on Delivery, or Manual UPI
-            verification.
-          </p>
-        </div>
-        <Button asChild variant="outline" size="sm">
-          <Link to="/products">Browse More Products</Link>
-        </Button>
-      </div>
+      <PageHeader
+        badge={<Badge variant="secondary">Online Store Cart &amp; Checkout</Badge>}
+        title="Shopping Cart & Order Placement"
+        subtitle="Place delivery or store-pickup orders using Cash, Cash on Delivery, or Manual UPI verification."
+        actions={
+          <Button asChild variant="outline" size="sm">
+            <Link to="/products">Browse More Products</Link>
+          </Button>
+        }
+      />
 
       {items.length === 0 ? (
         <Card>

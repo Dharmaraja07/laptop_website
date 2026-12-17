@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, CheckCircle2, Clock, LogOut, Wrench } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -35,29 +36,25 @@ export function TechnicianWorkbenchPage() {
 
   return (
     <div className="container max-w-5xl space-y-7 py-10 sm:py-12">
-      <div className="flex flex-col justify-between gap-4 border-b border-border/70 pb-6 sm:flex-row sm:items-center">
-        <div className="space-y-1.5">
-          <Badge variant="secondary">Technician Workbench</Badge>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-            {user?.fullName}&apos;s Assigned Jobs
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Mobile-ready repair queue scoped strictly to your assigned service tickets.
-          </p>
-        </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={async () => {
-            await signOut();
-            navigate('/login');
-          }}
-        >
-          <LogOut className="h-4 w-4" />
-          Sign Out
-        </Button>
-      </div>
+      <PageHeader
+        badge={<Badge variant="secondary">Technician Workbench</Badge>}
+        title={`${user?.fullName ?? ''}'s Assigned Jobs`}
+        subtitle="Mobile-ready repair queue scoped strictly to your assigned service tickets."
+        actions={
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={async () => {
+              await signOut();
+              navigate('/login');
+            }}
+          >
+            <LogOut className="h-4 w-4" />
+            Sign Out
+          </Button>
+        }
+      />
 
       {/* Workload Summary */}
       <div className="grid gap-4 sm:grid-cols-3">

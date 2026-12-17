@@ -253,5 +253,22 @@
       "lowStock": "Low-Stock Products",
       "outstandingPayments": "Outstanding Payments"
     }
+  },
+  "ai": {
+    "productFinderTitle": "AI Hardware Finder (Free)",
+    "productFinderSubtitle": "Describe your budget or use case in plain English or Tamil — runs 100% free.",
+    "productFinderPlaceholder": "e.g., Coding laptop under ₹60k with 16GB RAM, or in-stock printer",
+    "findMatch": "Find Match",
+    "analyzing": "Analyzing...",
+    "voiceInput": "Voice Input",
+    "attachPhoto": "Photo (Optional)",
+    "preDiagnose": "Pre-Diagnose (Free AI)",
+    "enterSymptomFirst": "Please describe the device issue or attach a photo first.",
+    "applyService": "Apply Service",
+    "probableCauses": "Probable Causes",
+    "customerTips": "Prep Tips Before Drop-Off",
+    "faqTitle": "Ask SMARTTECH Help Assistant (Free AI)",
+    "faqPlaceholder": "Ask about warranty, repair timeline, GST billing, or enter SRV-2026-000042...",
+    "askFaq": "Ask Assistant"
   }
 }

@@ -11,6 +11,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -61,19 +62,16 @@ export function PortalGatewayPage() {
 
   return (
     <div className="container max-w-4xl space-y-8 py-10 sm:py-14">
-      <div className="space-y-2 border-b border-border/70 pb-6">
-        <Badge variant="outline" className="gap-1.5">
-          <Lock className="h-3.5 w-3.5 text-secondary" />
-          Supabase Auth &amp; PostgreSQL RLS Active
-        </Badge>
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-4xl">
-          SMARTTECH Role-Based Portals
-        </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Protected routes enforced by RBAC permissions and PostgreSQL Row Level Security across all
-          7 system roles.
-        </p>
-      </div>
+      <PageHeader
+        badge={
+          <Badge variant="outline" className="gap-1.5">
+            <Lock className="h-3.5 w-3.5 text-[#00D4FF]" />
+            Supabase Auth &amp; PostgreSQL RLS Active
+          </Badge>
+        }
+        title="SMARTTECH Role-Based Portals"
+        subtitle="Protected routes enforced by RBAC permissions and PostgreSQL Row Level Security across all 7 system roles."
+      />
 
       <Card className="border-secondary/30 bg-gradient-to-br from-secondary/5 via-card to-card">
         <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">

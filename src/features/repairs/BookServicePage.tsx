@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, Copy, Laptop, SearchCheck, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, Copy, ImagePlus, Laptop, Mic, MicOff, SearchCheck, ShieldAlert, Sparkles } from 'lucide-react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
+import { AiProviderBadge } from '@/components/shared/AiProviderBadge';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,18 +22,29 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useLocaleText, useServices } from '@/hooks/usePublicData';
 import { useToast } from '@/hooks/useToast';
+import { useVoiceInput } from '@/hooks/useVoiceInput';
 import { offlineDb } from '@/lib/offlineDb';
 import { syncQueueService } from '@/lib/syncQueue';
 import { publicRepository } from '@/repositories/publicRepository';
 import { serviceBookingSchema, type ServiceBookingInput } from '@/schemas/public';
+import {
+  compressImageForFreeAi,
+  triageRepairWithAi,
+  type RepairTriageResult,
+} from '@/services/aiService';
+import { formatCurrency } from '@/utils/format';
 
 export function BookServicePage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { pick } = useLocaleText();
+  const locale = i18n.language === 'ta' ? 'ta' : 'en';
   const { user } = useAuth();
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
   const { data: services } = useServices();
+  const [triageLoading, setTriageLoading] = useState(false);
+  const [triageResult, setTriageResult] = useState<RepairTriageResult | null>(null);
+  const [triagePhoto, setTriagePhoto] = useState<{ base64: string; mimeType: string; name: string } | null>(null);
 
   const initialDevice = searchParams.get('device');
   const validDevice =
@@ -57,6 +70,8 @@ export function BookServicePage() {
     handleSubmit,
     reset,
     watch,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ServiceBookingInput>({
     resolver: zodResolver(serviceBookingSchema),
@@ -128,6 +143,54 @@ export function BookServicePage() {
       `Ticket: ${createdTicket.ticketNumber} | Token: ${createdTicket.trackingToken}`
     );
     toast({ title: t('common.copied'), variant: 'success' });
+  };
+
+  const voice = useVoiceInput(locale, (transcript) => {
+    const existing = getValues('reportedIssue')?.trim();
+    const next = existing ? `${existing} ${transcript}` : transcript;
+    setValue('reportedIssue', next, { shouldValidate: true });
+  });
+
+  const handlePhotoUpload = async (file: File | undefined) => {
+    if (!file) {
+      setTriagePhoto(null);
+      return;
+    }
+    const compressed = await compressImageForFreeAi(file);
+    if (compressed) {
+      setTriagePhoto({ ...compressed, name: file.name });
+    }
+  };
+
+  const runSymptomTriage = async () => {
+    const values = getValues();
+    if (!values.reportedIssue?.trim() && !triagePhoto) {
+      toast({ title: t('ai.enterSymptomFirst'), variant: 'warning' });
+      return;
+    }
+    setTriageLoading(true);
+    try {
+      const result = await triageRepairWithAi({
+        symptom: values.reportedIssue || '',
+        device: {
+          category: values.deviceCategory,
+          brand: values.deviceBrand,
+          model: values.deviceModel,
+        },
+        services: services ?? [],
+        locale,
+        image: triagePhoto ? { base64: triagePhoto.base64, mimeType: triagePhoto.mimeType } : null,
+      });
+      setTriageResult(result);
+      if (result.suggestedServiceSlug && !values.serviceCategorySlug) {
+        setValue('serviceCategorySlug', result.suggestedServiceSlug);
+      }
+      if (result.deviceCategory && !values.deviceBrand) {
+        setValue('deviceCategory', result.deviceCategory);
+      }
+    } finally {
+      setTriageLoading(false);
+    }
   };
 
   if (createdTicket) {
@@ -204,16 +267,46 @@ export function BookServicePage() {
     );
   }
 
+  const watchedValues = watch();
+  const step1Done = Boolean(watchedValues.customerName?.trim() && watchedValues.customerPhone?.trim());
+  const step2Done = Boolean(watchedValues.deviceBrand?.trim() && watchedValues.deviceModel?.trim());
+  const step3Done = Boolean(watchedValues.reportedIssue?.trim());
+
   return (
     <div className="container max-w-4xl py-10 sm:py-14">
-      <div className="mb-8 space-y-2 border-b border-border/70 pb-6">
-        <Badge variant="secondary">13-Stage Repair Pipeline</Badge>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {t('booking.title')}
-        </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {t('booking.subtitle')}
-        </p>
+      <PageHeader
+        badge={<Badge variant="secondary">13-Stage Repair Pipeline</Badge>}
+        title={t('booking.title')}
+        subtitle={t('booking.subtitle')}
+      />
+
+      {/* Live Step Indicator */}
+      <div className="mb-7 grid grid-cols-3 gap-3 rounded-2xl border border-border/80 bg-card/70 p-3.5 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#101624]/85">
+        {[
+          { num: '01', label: t('booking.customerSection'), done: step1Done },
+          { num: '02', label: t('booking.deviceSection'), done: step2Done },
+          { num: '03', label: t('booking.issueSection'), done: step3Done },
+        ].map((st) => (
+          <div
+            key={st.num}
+            className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-xs transition-all ${
+              st.done
+                ? 'border-success/40 bg-success/10 text-foreground'
+                : 'border-border/60 bg-surface-secondary/60 text-muted-foreground dark:border-white/[0.06]'
+            }`}
+          >
+            <span
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold ${
+                st.done
+                  ? 'bg-success text-success-foreground'
+                  : 'bg-[#397BFF]/15 text-[#397BFF]'
+              }`}
+            >
+              {st.done ? '✓' : st.num}
+            </span>
+            <span className="truncate font-medium">{st.label}</span>
+          </div>
+        ))}
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -384,7 +477,47 @@ export function BookServicePage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="bk-issue">{t('booking.fields.reportedIssue')} *</Label>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Label htmlFor="bk-issue">{t('booking.fields.reportedIssue')} *</Label>
+                <div className="flex flex-wrap items-center gap-2">
+                  {voice.isSupported ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={voice.toggleListening}
+                    >
+                      {voice.isListening ? (
+                        <MicOff className="h-3.5 w-3.5 text-destructive" />
+                      ) : (
+                        <Mic className="h-3.5 w-3.5" />
+                      )}
+                      {t('ai.voiceInput')}
+                    </Button>
+                  ) : null}
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border/80 bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-[#397BFF]/50 hover:text-foreground">
+                    <ImagePlus className="h-3.5 w-3.5" />
+                    <span>{triagePhoto ? triagePhoto.name : t('ai.attachPhoto')}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      onChange={(e) => void handlePhotoUpload(e.target.files?.[0])}
+                    />
+                  </label>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => void runSymptomTriage()}
+                    disabled={triageLoading}
+                    className="border-[#397BFF]/35 text-[#397BFF] hover:bg-[#397BFF]/10"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {triageLoading ? t('ai.analyzing') : t('ai.preDiagnose')}
+                  </Button>
+                </div>
+              </div>
               <Textarea
                 id="bk-issue"
                 {...register('reportedIssue')}
@@ -393,6 +526,69 @@ export function BookServicePage() {
               {errors.reportedIssue && (
                 <p className="text-xs text-destructive">{errors.reportedIssue.message}</p>
               )}
+
+              {triageResult ? (
+                <div className="mt-3 space-y-2.5 rounded-xl border border-[#397BFF]/25 bg-[#397BFF]/[0.05] p-3.5 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <AiProviderBadge provider={triageResult.provider} cached={triageResult.cached} />
+                      <Badge
+                        variant={
+                          triageResult.urgency === 'urgent' || triageResult.urgency === 'high'
+                            ? 'destructive'
+                            : 'secondary'
+                        }
+                        className="uppercase"
+                      >
+                        {triageResult.urgency}
+                      </Badge>
+                    </div>
+                    {triageResult.suggestedService ? (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        className="h-7 text-xs text-secondary"
+                        onClick={() =>
+                          setValue('serviceCategorySlug', triageResult.suggestedService!.slug)
+                        }
+                      >
+                        {t('ai.applyService')}: {pick(triageResult.suggestedService.name)}
+                      </Button>
+                    ) : null}
+                  </div>
+                  <p className="font-medium text-foreground">{triageResult.summary}</p>
+                  {triageResult.suggestedService ? (
+                    <p className="text-muted-foreground">
+                      {t('common.estimatedPrice')}:{' '}
+                      <span className="font-mono font-semibold text-foreground">
+                        {formatCurrency(triageResult.suggestedService.priceMin)}
+                        {triageResult.suggestedService.priceMax
+                          ? ` – ${formatCurrency(triageResult.suggestedService.priceMax)}`
+                          : '+'}
+                      </span>
+                    </p>
+                  ) : null}
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <div>
+                      <p className="font-semibold text-foreground">{t('ai.probableCauses')}</p>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-muted-foreground">
+                        {triageResult.probableCauses.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">{t('ai.customerTips')}</p>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-muted-foreground">
+                        {triageResult.customerTips.map((tip) => (
+                          <li key={tip}>{tip}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             <div className="space-y-1.5">

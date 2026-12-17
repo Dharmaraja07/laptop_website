@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Controller, useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -177,27 +178,24 @@ export function ServiceCenterConsolePage() {
 
   return (
     <div className="container space-y-7 py-10 sm:py-12">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-border/70 pb-6 sm:flex-row sm:items-center">
-        <div className="space-y-1.5">
-          <Badge variant="secondary">Service Center Operations</Badge>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-            Service Tickets &amp; Technician Dispatch
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {can('service.assign') && (
-            <Button type="button" variant="outline" size="sm" onClick={() => setStatusModalOpen(true)}>
-              <Settings2 className="h-4 w-4" />
-              Configure Statuses
+      <PageHeader
+        badge={<Badge variant="secondary">Service Center Operations</Badge>}
+        title="Service Tickets & Technician Dispatch"
+        actions={
+          <>
+            {can('service.assign') && (
+              <Button type="button" variant="outline" size="sm" onClick={() => setStatusModalOpen(true)}>
+                <Settings2 className="h-4 w-4" />
+                Configure Statuses
+              </Button>
+            )}
+            <Button type="button" variant="secondary" size="sm" onClick={() => setIntakeOpen(true)}>
+              <ClipboardPlus className="h-4 w-4" />
+              Walk-In Intake
             </Button>
-          )}
-          <Button type="button" variant="secondary" size="sm" onClick={() => setIntakeOpen(true)}>
-            <ClipboardPlus className="h-4 w-4" />
-            Walk-In Intake
-          </Button>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

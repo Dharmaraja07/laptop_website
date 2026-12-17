@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { useWebsiteSettings } from '@/hooks/usePublicData';
@@ -7,13 +8,11 @@ export function PrivacyPolicyPage() {
 
   return (
     <div className="container max-w-3xl space-y-8 py-10 sm:py-14">
-      <div className="space-y-2 border-b border-border/70 pb-6">
-        <Badge variant="outline">Legal &amp; Compliance</Badge>
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground">
-          Effective Date: December 2026 &bull; {settings?.businessName ?? 'SMARTTECH'}
-        </p>
-      </div>
+      <PageHeader
+        badge={<Badge variant="outline">Legal &amp; Compliance</Badge>}
+        title="Privacy Policy"
+        subtitle={`Effective Date: December 2026 • ${settings?.businessName ?? 'SMARTTECH'}`}
+      />
 
       <Card>
         <CardContent className="space-y-6 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">
@@ -67,15 +66,11 @@ export function TermsPage() {
 
   return (
     <div className="container max-w-3xl space-y-8 py-10 sm:py-14">
-      <div className="space-y-2 border-b border-border/70 pb-6">
-        <Badge variant="outline">Legal &amp; Compliance</Badge>
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-4xl">
-          Terms &amp; Conditions
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {settings?.businessName ?? 'SMARTTECH'} &bull; Hardware Sales &amp; Service Center Terms
-        </p>
-      </div>
+      <PageHeader
+        badge={<Badge variant="outline">Legal &amp; Compliance</Badge>}
+        title="Terms & Conditions"
+        subtitle={`${settings?.businessName ?? 'SMARTTECH'} • Hardware Sales & Service Center Terms`}
+      />
 
       <Card>
         <CardContent className="space-y-6 p-6 sm:p-8 text-sm leading-relaxed text-muted-foreground">

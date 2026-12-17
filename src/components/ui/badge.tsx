@@ -8,14 +8,14 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: 'border-transparent bg-primary text-primary-foreground shadow-subtle',
-        secondary: 'border-primary/20 bg-primary/10 text-primary',
-        accent: 'border-violet/25 bg-violet/10 text-violet',
-        info: 'border-info/25 bg-info/10 text-info',
+        secondary: 'border-primary/25 bg-primary/12 text-primary dark:border-[#397BFF]/35 dark:bg-[#397BFF]/15 dark:text-[#78A9FF]',
+        accent: 'border-accent/25 bg-accent/12 text-accent dark:border-[#00D4FF]/30 dark:bg-[#00D4FF]/12 dark:text-[#00D4FF]',
+        info: 'border-info/25 bg-info/12 text-info dark:border-[#00D4FF]/30 dark:bg-[#00D4FF]/12 dark:text-[#00D4FF]',
         violet: 'border-violet/25 bg-violet/10 text-violet',
-        success: 'border-success/25 bg-success/10 text-success',
+        success: 'border-success/25 bg-success/12 text-success',
         warning: 'border-warning/30 bg-warning/15 text-warning',
-        destructive: 'border-destructive/25 bg-destructive/10 text-destructive',
-        outline: 'border-border-strong bg-surface-secondary/70 text-foreground',
+        destructive: 'border-destructive/25 bg-destructive/12 text-destructive',
+        outline: 'border-border-strong bg-surface-secondary/70 text-foreground dark:border-white/[0.12] dark:bg-white/[0.04]',
       },
     },
     defaultVariants: {

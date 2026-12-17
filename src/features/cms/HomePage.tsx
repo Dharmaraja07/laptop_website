@@ -18,6 +18,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
+import { HudBrackets } from '@/components/shared/TechMotion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -188,7 +189,7 @@ export function HomePage() {
         className="relative overflow-hidden border-b border-border bg-gradient-hero-light dark:bg-gradient-hero-dark"
       >
         {/* Architectural Grid & Animated Ambient Orbs */}
-        <div className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-[0.38] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-[0.35] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
         <div className="pointer-events-none absolute inset-0 surface-hero-glow" />
         <motion.div
           aria-hidden="true"
@@ -197,11 +198,11 @@ export function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="animate-float-slow pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-accent/12 blur-3xl"
+          className="animate-float-slow pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#397BFF]/14 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="animate-float-delayed pointer-events-none absolute -bottom-24 right-10 h-80 w-80 rounded-full bg-secondary/15 blur-3xl"
+          className="animate-float-delayed pointer-events-none absolute -bottom-24 right-10 h-80 w-80 rounded-full bg-[#00D4FF]/12 blur-3xl"
         />
 
         <div className="container relative py-14 sm:py-20 lg:py-24">
@@ -212,24 +213,30 @@ export function HomePage() {
               animate="visible"
               className="min-w-0 space-y-6 lg:col-span-7"
             >
-              {heroBanner?.badge && (
-                <motion.div variants={heroItemVariants}>
+              <motion.div variants={heroItemVariants} className="flex flex-wrap items-center gap-2.5">
+                <Badge
+                  variant="accent"
+                  className="gap-2 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] shadow-subtle backdrop-blur-sm"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00D4FF] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00D4FF]" />
+                  </span>
+                  POWER YOUR WORLD. WE FIX IT TOO.
+                </Badge>
+                {heroBanner?.badge && (
                   <Badge
                     variant="secondary"
-                    className="gap-2 border-secondary/30 bg-secondary/10 px-3.5 py-1.5 text-xs font-semibold shadow-subtle backdrop-blur-sm"
+                    className="px-3.5 py-1.5 text-xs font-semibold shadow-subtle backdrop-blur-sm"
                   >
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
-                    </span>
                     {pick(heroBanner.badge)}
                   </Badge>
-                </motion.div>
-              )}
+                )}
+              </motion.div>
 
               <motion.h1
                 variants={heroItemVariants}
-                className="break-words font-display text-[1.85rem] font-extrabold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]"
+                className="break-words font-display text-[2rem] font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.04]"
               >
                 {heroBanner ? pick(heroBanner.title) : t('home.introTitle')}
               </motion.h1>
@@ -286,28 +293,32 @@ export function HomePage() {
               {/* Animated Metrics Strip */}
               <motion.div
                 variants={heroItemVariants}
-                className="grid grid-cols-2 gap-5 border-t border-border/70 pt-7 sm:grid-cols-4"
+                className="grid grid-cols-2 gap-4 border-t border-[#397BFF]/25 pt-7 sm:grid-cols-4"
               >
-                <div className="group space-y-0.5 rounded-xl p-1 transition-colors hover:bg-muted/35">
-                  <p className="font-display text-xl font-bold tabular-nums text-foreground transition-colors group-hover:text-secondary sm:text-2xl">
+                <div className="group space-y-0.5 rounded-xl border border-border/60 bg-card/40 p-3 transition-colors hover:border-[#00D4FF]/45 dark:border-[#397BFF]/20 dark:bg-[#0D1322]/75">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#00D4FF]">[LAB_01]</p>
+                  <p className="font-display text-xl font-bold tabular-nums text-foreground transition-colors group-hover:text-[#00D4FF] sm:text-2xl">
                     <AnimatedMetricValue value={settings?.metrics.devicesRepaired ?? '38,400+'} />
                   </p>
                   <p className="text-xs font-medium text-muted-foreground">Devices Serviced</p>
                 </div>
-                <div className="group space-y-0.5 rounded-xl p-1 transition-colors hover:bg-muted/35 sm:border-l sm:border-border/60 sm:pl-5">
-                  <p className="font-display text-xl font-bold tabular-nums text-foreground transition-colors group-hover:text-secondary sm:text-2xl">
+                <div className="group space-y-0.5 rounded-xl border border-border/60 bg-card/40 p-3 transition-colors hover:border-[#00D4FF]/45 dark:border-[#397BFF]/20 dark:bg-[#0D1322]/75">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#00D4FF]">[ENT_02]</p>
+                  <p className="font-display text-xl font-bold tabular-nums text-foreground transition-colors group-hover:text-[#00D4FF] sm:text-2xl">
                     <AnimatedMetricValue value={settings?.metrics.enterpriseClients ?? '420+'} />
                   </p>
                   <p className="text-xs font-medium text-muted-foreground">Business Clients</p>
                 </div>
-                <div className="group space-y-0.5 rounded-xl p-1 transition-colors hover:bg-muted/35 sm:border-l sm:border-border/60 sm:pl-5">
-                  <p className="font-display text-xl font-bold tabular-nums text-foreground transition-colors group-hover:text-secondary sm:text-2xl">
+                <div className="group space-y-0.5 rounded-xl border border-border/60 bg-card/40 p-3 transition-colors hover:border-[#00D4FF]/45 dark:border-[#397BFF]/20 dark:bg-[#0D1322]/75">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#00D4FF]">[SLA_03]</p>
+                  <p className="font-display text-xl font-bold tabular-nums text-foreground transition-colors group-hover:text-[#00D4FF] sm:text-2xl">
                     <AnimatedMetricValue value={settings?.metrics.avgTurnaround ?? '24 Hrs'} />
                   </p>
                   <p className="text-xs font-medium text-muted-foreground">Avg. Turnaround</p>
                 </div>
-                <div className="group space-y-0.5 rounded-xl p-1 transition-colors hover:bg-muted/35 sm:border-l sm:border-border/60 sm:pl-5">
-                  <p className="font-display text-xl font-bold tabular-nums text-foreground transition-colors group-hover:text-secondary sm:text-2xl">
+                <div className="group space-y-0.5 rounded-xl border border-border/60 bg-card/40 p-3 transition-colors hover:border-[#00D4FF]/45 dark:border-[#397BFF]/20 dark:bg-[#0D1322]/75">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#00D4FF]">[EXP_04]</p>
+                  <p className="font-display text-xl font-bold tabular-nums text-foreground transition-colors group-hover:text-[#00D4FF] sm:text-2xl">
                     <AnimatedMetricValue value={settings?.metrics.yearsExperience ?? '14+ Yrs'} />
                   </p>
                   <p className="text-xs font-medium text-muted-foreground">Lab Expertise</p>
@@ -363,9 +374,10 @@ export function HomePage() {
               <RevealBlock key={div.title} delay={idx * 0.08} className="h-full">
                 <Link to={div.href} className="group block h-full">
                   <SpotlightCard className="h-full">
-                    <Card className="relative h-full overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-secondary/45 group-hover:shadow-elevated">
+                    <Card className="relative h-full overflow-hidden transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-[#00D4FF]/55 group-hover:shadow-elevated">
+                      <HudBrackets color="blue" />
                       {/* Animated Top Gradient Hairline */}
-                      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-secondary via-accent to-blue-400 transition-transform duration-300 group-hover:scale-x-100" />
+                      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#397BFF] via-[#00D4FF] to-[#397BFF] transition-transform duration-300 group-hover:scale-x-100" />
                       <CardContent className="relative z-20 flex h-full flex-col justify-between gap-5 p-6">
                         <div className="space-y-3.5">
                           <div className="flex items-center justify-between">
@@ -476,8 +488,9 @@ export function HomePage() {
               return (
                 <RevealBlock key={card.title} delay={idx * 0.09} className="h-full">
                   <SpotlightCard className="h-full">
-                    <Card className="group relative flex h-full flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-secondary/45 hover:shadow-elevated">
-                      <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-accent/10 blur-2xl transition-transform duration-500 group-hover:scale-150" />
+                    <Card className="group relative flex h-full flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[#00D4FF]/55 hover:shadow-elevated">
+                      <HudBrackets color="cyan" />
+                      <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-[#00D4FF]/10 blur-2xl transition-transform duration-500 group-hover:scale-150" />
                       <CardContent className="relative z-20 flex h-full flex-col justify-between gap-5 p-6">
                         <div className="space-y-4">
                           <div className="flex items-center justify-between">
@@ -562,23 +575,23 @@ export function HomePage() {
       <section className="container pb-16 lg:pb-20">
         {promoBanner && (
           <RevealBlock>
-            <div className="relative mb-12 overflow-hidden rounded-3xl border border-brand-800/60 bg-gradient-hero-dark p-7 text-slate-100 shadow-elevated sm:p-11">
+            <div className="relative mb-12 overflow-hidden rounded-3xl border border-white/[0.1] bg-gradient-hero-dark p-7 text-white shadow-elevated sm:p-11">
               <div className="pointer-events-none absolute inset-0 bg-dot-matrix opacity-25" />
-              <div className="animate-float-slow pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-600/30 blur-3xl" />
-              <div className="animate-float-delayed pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-violet/20 blur-3xl" />
+              <div className="animate-float-slow pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#397BFF]/25 blur-3xl" />
+              <div className="animate-float-delayed pointer-events-none absolute -bottom-24 left-12 h-64 w-64 rounded-full bg-[#00D4FF]/15 blur-3xl" />
 
               {/* Decorative orbital ring */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 top-1/2 hidden h-64 w-64 -translate-y-1/2 rounded-full border border-dashed border-brand-400/25 lg:block"
+                className="pointer-events-none absolute -right-12 top-1/2 hidden h-64 w-64 -translate-y-1/2 rounded-full border border-dashed border-[#00D4FF]/25 lg:block"
               />
 
               <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
                 <div className="max-w-2xl space-y-3">
                   {promoBanner.badge && (
                     <Badge
-                      variant="secondary"
-                      className="gap-1.5 border-brand-400/35 bg-brand-400/15 text-brand-300"
+                      variant="accent"
+                      className="gap-1.5"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
                       {pick(promoBanner.badge)}
@@ -587,7 +600,7 @@ export function HomePage() {
                   <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
                     {pick(promoBanner.title)}
                   </h2>
-                  <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                  <p className="text-sm leading-relaxed text-[#A5B0C2] sm:text-base">
                     {pick(promoBanner.subtitle)}
                   </p>
                 </div>

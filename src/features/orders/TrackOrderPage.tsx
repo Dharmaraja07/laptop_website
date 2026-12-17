@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Clock, Lock, Package, SearchCheck } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -41,19 +42,16 @@ export function TrackOrderPage() {
 
   return (
     <div className="container max-w-4xl space-y-8 py-10 sm:py-14">
-      <div className="space-y-2 border-b border-border/70 pb-6">
-        <Badge variant="outline" className="gap-1.5">
-          <Lock className="h-3.5 w-3.5 text-secondary" />
-          Phone-Verified Order Lookup
-        </Badge>
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-4xl">
-          Track Your Hardware Order
-        </h1>
-        <p className="text-sm text-muted-foreground sm:text-base">
-          Enter your order number (e.g., ORD-2026-000101) and the last 4 digits of your phone
-          number to view live fulfillment &amp; payment verification status.
-        </p>
-      </div>
+      <PageHeader
+        badge={
+          <Badge variant="outline" className="gap-1.5">
+            <Lock className="h-3.5 w-3.5 text-[#00D4FF]" />
+            Phone-Verified Order Lookup
+          </Badge>
+        }
+        title="Track Your Hardware Order"
+        subtitle="Enter your order number (e.g., ORD-2026-000101) and the last 4 digits of your phone number to view live fulfillment & payment verification status."
+      />
 
       <Card className="shadow-elevated">
         <CardContent className="p-6">

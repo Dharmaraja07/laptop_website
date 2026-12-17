@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -40,15 +41,11 @@ export function ContactPage() {
 
   return (
     <div className="container py-10 sm:py-14">
-      <div className="mb-8 max-w-2xl space-y-2 border-b border-border/70 pb-6">
-        <Badge variant="secondary">Direct Support &amp; B2B Desk</Badge>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {t('contact.title')}
-        </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {t('contact.subtitle')}
-        </p>
-      </div>
+      <PageHeader
+        badge={<Badge variant="secondary">Direct Support &amp; B2B Desk</Badge>}
+        title={t('contact.title')}
+        subtitle={t('contact.subtitle')}
+      />
 
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Info Cards */}

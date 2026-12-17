@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { HudBrackets } from '@/components/shared/TechMotion';
 import { cn } from '@/utils/format';
 
 interface HardwareVisualProps {
@@ -20,16 +21,19 @@ export function HardwareVisual({ visualKey, label, className }: HardwareVisualPr
     return (
       <div
         className={cn(
-          'relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-border/50 bg-slate-100/80 dark:bg-slate-900/80',
+          'relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-border/50 bg-slate-100/90 dark:border-[#397BFF]/25 dark:bg-[#080B12]',
           className
         )}
       >
+        <HudBrackets color="cyan" className="opacity-75" />
+        <div className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-35" />
+        <div className="pointer-events-none absolute inset-0 dark:bg-[radial-gradient(circle_at_center,rgba(57,123,255,0.16),transparent_70%)]" />
         <img
           src={visualKey}
           alt={label || 'Product photo'}
           loading="lazy"
           onError={() => setImgError(true)}
-          className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+          className="relative z-10 h-full w-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-105"
         />
       </div>
     );
@@ -38,18 +42,19 @@ export function HardwareVisual({ visualKey, label, className }: HardwareVisualPr
   return (
     <div
       className={cn(
-        'relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-border/50 bg-gradient-to-br from-slate-100/90 via-slate-50 to-blue-50/50 p-6 dark:from-slate-900/95 dark:via-slate-900/80 dark:to-blue-950/30',
+        'relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border border-border/50 bg-gradient-to-br from-slate-100/90 via-slate-50 to-blue-50/50 p-6 dark:border-[#397BFF]/25 dark:from-[#080B12] dark:via-[#0D1322] dark:to-[#151D2D]',
         className
       )}
       role="img"
       aria-label={label || key}
     >
-      {/* Subtle studio lighting & architectural dot grid */}
-      <div className="pointer-events-none absolute inset-0 bg-dot-matrix opacity-45" />
-      <div className="pointer-events-none absolute inset-0 dark:bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.18),transparent_68%)]" />
-      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-secondary/15 blur-2xl transition-transform duration-500 group-hover:scale-125" />
-      <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-accent/15 blur-2xl transition-transform duration-500 group-hover:scale-125" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-secondary/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <HudBrackets color="cyan" className="opacity-75" />
+      <div className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-40" />
+      <div className="pointer-events-none absolute inset-0 bg-dot-matrix opacity-35" />
+      <div className="pointer-events-none absolute inset-0 dark:bg-[radial-gradient(circle_at_center,rgba(0,212,255,0.16),transparent_68%)]" />
+      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#397BFF]/15 blur-2xl transition-transform duration-500 group-hover:scale-125" />
+      <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-[#00D4FF]/12 blur-2xl transition-transform duration-500 group-hover:scale-125" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#00D4FF]/15 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
       {key.startsWith('laptop') && (
         <svg viewBox="0 0 240 160" className="relative z-10 h-full max-h-44 w-full drop-shadow-md" fill="none">

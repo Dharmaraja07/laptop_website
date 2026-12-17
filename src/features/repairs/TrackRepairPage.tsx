@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { motion } from 'framer-motion';
 import { CheckCircle2, Clock, Lock, SearchCheck, Wrench } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { HudBrackets, PageHeader } from '@/components/shared/TechMotion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -56,22 +58,21 @@ export function TrackRepairPage() {
 
   return (
     <div className="container max-w-4xl py-10 sm:py-14">
-      <div className="mb-8 space-y-2 border-b border-border/70 pb-6">
-        <Badge variant="outline" className="gap-1.5">
-          <Lock className="h-3.5 w-3.5 text-secondary" />
-          Token-Verified Lookup
-        </Badge>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-          {t('tracking.title')}
-        </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {t('tracking.subtitle')}
-        </p>
-      </div>
+      <PageHeader
+        badge={
+          <Badge variant="outline" className="gap-1.5">
+            <Lock className="h-3.5 w-3.5 text-[#00D4FF]" />
+            Token-Verified Lookup
+          </Badge>
+        }
+        title={t('tracking.title')}
+        subtitle={t('tracking.subtitle')}
+      />
 
       {/* Search Card */}
-      <Card className="mb-8 shadow-elevated">
-        <CardContent className="p-6">
+      <Card className="group relative mb-8 overflow-hidden shadow-elevated">
+        <HudBrackets color="blue" />
+        <CardContent className="relative z-10 p-6">
           <form onSubmit={handleSubmit(runLookup)} className="grid gap-4 sm:grid-cols-12 sm:items-end">
             <div className="space-y-1.5 sm:col-span-5">
               <Label htmlFor="trk-ticket">{t('tracking.ticketLabel')}</Label>
@@ -142,7 +143,17 @@ export function TrackRepairPage() {
             </CardHeader>
             <CardContent className="space-y-6 pt-6">
               {/* Workflow Stepper */}
-              <div className="overflow-x-auto pb-2">
+              <div className="space-y-3 overflow-x-auto pb-2">
+                {ticketResult.status.code !== 'cancelled' && (
+                  <div className="h-1.5 w-full min-w-[780px] overflow-hidden rounded-full bg-surface-secondary">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${Math.min(100, Math.round((ticketResult.status.step / 12) * 100))}%` }}
+                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full rounded-full bg-gradient-to-r from-[#397BFF] to-[#00D4FF]"
+                    />
+                  </div>
+                )}
                 <div className="flex min-w-[780px] items-start justify-between gap-1.5">
                   {SERVICE_WORKFLOW_STEPS.slice(0, 12).map((step) => {
                     const completed = step.step < ticketResult.status.step;
@@ -158,8 +169,8 @@ export function TrackRepairPage() {
                             completed
                               ? 'bg-success text-success-foreground shadow-subtle'
                               : current
-                                ? 'bg-secondary text-secondary-foreground ring-4 ring-secondary/20 shadow-glow'
-                                : 'bg-muted text-muted-foreground'
+                                ? 'bg-[#397BFF] text-white ring-4 ring-[#00D4FF]/25 shadow-glow'
+                                : 'bg-surface-secondary text-muted-foreground'
                           }`}
                         >
                           {completed ? <CheckCircle2 className="h-4 w-4" /> : step.step}
@@ -167,7 +178,7 @@ export function TrackRepairPage() {
                         <span
                           className={`mt-2 text-[10px] leading-tight ${
                             current
-                              ? 'font-semibold text-foreground'
+                              ? 'font-semibold text-[#00D4FF]'
                               : 'text-muted-foreground'
                           }`}
                         >

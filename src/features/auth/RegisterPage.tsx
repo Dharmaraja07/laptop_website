@@ -76,9 +76,14 @@ export function RegisterPage() {
 
   return (
     <div className="relative overflow-hidden py-12 sm:py-16">
+      <div className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-[0.22]" />
       <div className="pointer-events-none absolute inset-0 surface-hero-glow" />
       <div className="container relative max-w-lg">
-        <Card className="shadow-elevated">
+        <Card className="relative overflow-hidden shadow-elevated">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00D4FF]/60 to-transparent"
+          />
           <CardHeader>
             <Badge variant="outline" className="w-fit">
               Customer Account

@@ -90,14 +90,19 @@ export function LoginPage() {
 
   return (
     <div className="relative overflow-hidden py-12 sm:py-16">
+      <div className="pointer-events-none absolute inset-0 bg-grid-architectural opacity-[0.22]" />
       <div className="pointer-events-none absolute inset-0 surface-hero-glow" />
       <div className="container relative max-w-4xl">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          <Card className="shadow-elevated lg:col-span-7">
+          <Card className="relative overflow-hidden shadow-elevated lg:col-span-7">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#397BFF]/60 to-transparent"
+            />
             <CardHeader>
               <div className="mb-1 flex items-center justify-between">
                 <Badge variant="outline" className="gap-1.5">
-                  <Lock className="h-3.5 w-3.5 text-secondary" />
+                  <Lock className="h-3.5 w-3.5 text-[#00D4FF]" />
                   Encrypted Session
                 </Badge>
               </div>
