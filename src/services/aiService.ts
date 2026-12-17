@@ -55,6 +55,28 @@ export interface TechnicianCopilotResult {
   cached: boolean;
 }
 
+export interface BilingualCopyResult {
+  titleEn: string;
+  titleTa: string;
+  bodyEn: string;
+  bodyTa: string;
+  provider: AiProviderTag;
+  cached: boolean;
+}
+
+export interface AdminAiStatsResult {
+  totalEntries: number;
+  activeEntries: number;
+  totalCacheHits: number;
+  purgedCount: number;
+  byProvider: Record<string, number>;
+  configuredFreeProviders: {
+    groq: boolean;
+    gemini: boolean;
+    cloudflare: boolean;
+  };
+}
+
 const productFinderCloudSchema = z.object({
   summary: z.string().min(1),
   filters: z
@@ -97,12 +119,40 @@ const technicianCopilotCloudSchema = z.object({
   suggestedParts: z.array(z.string()).optional().default([]),
 });
 
+const cmsWriterCloudSchema = z.object({
+  titleEn: z.string().min(1),
+  titleTa: z.string().min(1),
+  bodyEn: z.string().min(1),
+  bodyTa: z.string().min(1),
+});
+
+const adminAiStatsCloudSchema = z.object({
+  totalEntries: z.number(),
+  activeEntries: z.number(),
+  totalCacheHits: z.number(),
+  purgedCount: z.number().optional().default(0),
+  byProvider: z.record(z.number()).optional().default({}),
+  configuredFreeProviders: z.object({
+    groq: z.boolean(),
+    gemini: z.boolean(),
+    cloudflare: z.boolean(),
+  }),
+});
+
 export function redactPii(text: string): string {
-  return text
+  const preserved: string[] = [];
+  const withIdsProtected = text.replace(/\b(?:SRV|ORD)-\d{4}-\d{4,8}\b/gi, (match) => {
+    const idx = preserved.push(match) - 1;
+    return `__SAFEID_${idx}__`;
+  });
+
+  const redacted = withIdsProtected
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
     .replace(/\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/gi, '[gstin]')
     .replace(/(?:\+?\d[\d\s-]{8,14}\d)/g, '[phone]')
     .trim();
+
+  return redacted.replace(/__SAFEID_(\d+)__/g, (_, i) => preserved[Number(i)] ?? '');
 }
 
 function normalizeProvider(raw: unknown): AiProviderTag {
@@ -919,4 +969,52 @@ export async function suggestDiagnosisWithAi(params: {
     provider: cloud.provider,
     cached: cloud.cached,
   };
+}
+
+export async function generateBilingualCopyWithAi(topic: string): Promise<BilingualCopyResult> {
+  const cleanTopic = redactPii(topic);
+  const localFallback: BilingualCopyResult = {
+    titleEn: cleanTopic,
+    titleTa: cleanTopic,
+    bodyEn: `${cleanTopic} — backed by SMARTTECH certified testing, GST billing, and transparent warranty support.`,
+    bodyTa: `${cleanTopic} — SMARTTECH சான்றளிக்கப்பட்ட பரிசோதனை, GST பில்லிங் மற்றும் உத்தரவாத ஆதரவுடன் வழங்கப்படுகிறது.`,
+    provider: 'local-zero-cost',
+    cached: false,
+  };
+
+  if (cleanTopic.length < 3) return localFallback;
+
+  const cloud = await invokeFreeAiEdge({
+    task: 'cms_writer',
+    locale: 'en',
+    query: cleanTopic,
+  });
+
+  if (!cloud || cloud.fallbackRequired || !cloud.result) {
+    return localFallback;
+  }
+
+  const parsed = cmsWriterCloudSchema.safeParse(cloud.result);
+  if (!parsed.success) return localFallback;
+
+  return {
+    ...parsed.data,
+    provider: cloud.provider,
+    cached: cloud.cached,
+  };
+}
+
+export async function fetchAdminAiStats(purgeExpired = false): Promise<AdminAiStatsResult | null> {
+  const cloud = await invokeFreeAiEdge({
+    task: 'admin_stats',
+    query: 'stats',
+    purgeExpired,
+  });
+
+  if (!cloud || cloud.fallbackRequired || !cloud.result) {
+    return null;
+  }
+
+  const parsed = adminAiStatsCloudSchema.safeParse(cloud.result);
+  return parsed.success ? parsed.data : null;
 }

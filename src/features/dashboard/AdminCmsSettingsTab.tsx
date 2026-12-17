@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Globe, Pencil, Plus, Save, Star, Tags, Trash2 } from 'lucide-react';
+import { Globe, Pencil, Plus, Save, Sparkles, Star, Tags, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -25,6 +25,7 @@ import {
 } from '@/hooks/usePublicData';
 import { useToast } from '@/hooks/useToast';
 import { adminRepository } from '@/repositories/adminRepository';
+import { generateBilingualCopyWithAi } from '@/services/aiService';
 import type {
   FaqItem,
   ServiceCategory,
@@ -54,6 +55,7 @@ export function AdminCmsSettingsTab() {
   const [newFaqQTa, setNewFaqQTa] = useState('');
   const [newFaqAEn, setNewFaqAEn] = useState('');
   const [newFaqATa, setNewFaqATa] = useState('');
+  const [faqAiLoading, setFaqAiLoading] = useState(false);
   const [editingFaq, setEditingFaq] = useState<FaqItem | null>(null);
 
   const [testCustomerName, setTestCustomerName] = useState('');
@@ -768,16 +770,39 @@ export function AdminCmsSettingsTab() {
                 onChange={(e) => setNewFaqATa(e.target.value)}
                 placeholder="Answer (Tamil - optional)"
               />
-              <Button
-                type="button"
-                size="sm"
-                variant="secondary"
-                disabled={!newFaqQEn.trim() || !newFaqAEn.trim()}
-                onClick={() => addFaqMut.mutate()}
-              >
-                <Plus className="h-4 w-4" />
-                Add FAQ
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  disabled={!newFaqQEn.trim() || !newFaqAEn.trim()}
+                  onClick={() => addFaqMut.mutate()}
+                >
+                  <Plus className="h-4 w-4" />
+                  Add FAQ
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={!newFaqQEn.trim() || faqAiLoading}
+                  onClick={async () => {
+                    setFaqAiLoading(true);
+                    try {
+                      const res = await generateBilingualCopyWithAi(newFaqQEn.trim());
+                      setNewFaqQEn(res.titleEn);
+                      setNewFaqQTa(res.titleTa);
+                      if (!newFaqAEn.trim()) setNewFaqAEn(res.bodyEn);
+                      if (!newFaqATa.trim()) setNewFaqATa(res.bodyTa);
+                    } finally {
+                      setFaqAiLoading(false);
+                    }
+                  }}
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#397BFF]" />
+                  {faqAiLoading ? 'Drafting...' : 'Draft Tamil + Answer (Free AI)'}
+                </Button>
+              </div>
             </div>
 
             <div className="space-y-2">

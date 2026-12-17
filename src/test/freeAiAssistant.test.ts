@@ -122,9 +122,10 @@ const sampleFaqs: FaqItem[] = [
 ];
 
 describe('Free Zero-Cost AI Assistant Engine', () => {
-  it('redacts emails, phone numbers, and GSTINs before external free API calls', () => {
-    const raw = 'Call +91 98400 12345 or email raj@example.com GSTIN 33AABCU9603R1ZM';
+  it('redacts emails, phone numbers, and GSTINs while preserving ticket IDs', () => {
+    const raw = 'Check SRV-2026-000042, call +91 98400 12345 or email raj@example.com GSTIN 33AABCU9603R1ZM';
     const cleaned = redactPii(raw);
+    expect(cleaned).toContain('SRV-2026-000042');
     expect(cleaned).not.toContain('98400');
     expect(cleaned).not.toContain('raj@example.com');
     expect(cleaned).not.toContain('33AABCU9603R1ZM');

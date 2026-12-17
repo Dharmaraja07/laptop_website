@@ -269,6 +269,12 @@
     "customerTips": "கொண்டு வருவதற்கு முன் குறிப்புகள்",
     "faqTitle": "SMARTTECH உதவி உதவியாளர் (இலவச AI)",
     "faqPlaceholder": "உத்தரவாதம், பழுது நேரம், GST பில் அல்லது SRV-2026-000042 பற்றி கேளுங்கள்...",
-    "askFaq": "கேள்"
+    "askFaq": "கேள்",
+    "widgetButton": "AI உதவி (இலவசம்)",
+    "widgetTitle": "SMARTTECH உடனடி AI உதவியாளர்",
+    "widgetSubtitle": "100% இலவச வன்பொருள் தேடல், பழுது ஆய்வு & டிக்கெட் உதவி.",
+    "modeHardware": "வன்பொருள்",
+    "modeRepair": "பழுது",
+    "modeFaq": "கேள்வி & டிக்கெட்"
   }
 }

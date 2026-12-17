@@ -4,6 +4,7 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { PublicFooter } from '@/components/layout/PublicFooter';
 import { PublicNavbar } from '@/components/layout/PublicNavbar';
 import { CompareBarAndDialog } from '@/components/shared/CompareModal';
+import { PublicAiAssistantWidget } from '@/components/shared/PublicAiAssistantWidget';
 import { useLocaleText, useWebsiteSettings } from '@/hooks/usePublicData';
 
 export function PublicLayout() {
@@ -43,6 +44,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <CompareBarAndDialog />
+      <PublicAiAssistantWidget />
       <PublicFooter />
       <MobileBottomNav />
     </div>

@@ -13,6 +13,7 @@ import {
   ROLE_LABELS,
 } from '@/features/auth/rbac';
 import { useToast } from '@/hooks/useToast';
+import { AdminAiHealthCard } from '@/features/dashboard/AdminAiHealthCard';
 import { AdminStaffManagementSection } from '@/features/dashboard/AdminStaffManagementSection';
 import { adminRepository } from '@/repositories/adminRepository';
 import type { PermissionCode, RoleSlug } from '@/types/auth';
@@ -68,6 +69,7 @@ export function AdminSecurityTab() {
 
   return (
     <div className="space-y-6">
+      <AdminAiHealthCard />
       <AdminStaffManagementSection auditLogs={auditLogs} />
 
       <Card>

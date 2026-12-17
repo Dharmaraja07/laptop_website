@@ -269,6 +269,12 @@
     "customerTips": "Prep Tips Before Drop-Off",
     "faqTitle": "Ask SMARTTECH Help Assistant (Free AI)",
     "faqPlaceholder": "Ask about warranty, repair timeline, GST billing, or enter SRV-2026-000042...",
-    "askFaq": "Ask Assistant"
+    "askFaq": "Ask Assistant",
+    "widgetButton": "Ask AI (Free)",
+    "widgetTitle": "SMARTTECH Instant AI Assistant",
+    "widgetSubtitle": "100% free hardware finder, repair triage, and order/ticket help.",
+    "modeHardware": "Hardware",
+    "modeRepair": "Repair",
+    "modeFaq": "FAQ & Ticket"
   }
 }

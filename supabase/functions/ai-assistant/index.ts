@@ -14,7 +14,13 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-type AiTask = 'product_finder' | 'repair_triage' | 'faq_support' | 'technician_copilot';
+type AiTask =
+  | 'product_finder'
+  | 'repair_triage'
+  | 'faq_support'
+  | 'technician_copilot'
+  | 'cms_writer'
+  | 'admin_stats';
 type Locale = 'en' | 'ta';
 
 interface CompactProduct {
@@ -47,6 +53,7 @@ interface AiRequestPayload {
   task: AiTask;
   locale?: Locale;
   query: string;
+  purgeExpired?: boolean;
   imageBase64?: string;
   imageMimeType?: string;
   context?: {
@@ -76,6 +83,8 @@ const CACHE_TTL_HOURS: Record<AiTask, number> = {
   repair_triage: 72,
   faq_support: 72,
   technician_copilot: 12,
+  cms_writer: 24,
+  admin_stats: 1,
 };
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -86,11 +95,19 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 function redactPii(text: string): string {
-  return text
+  const preserved: string[] = [];
+  const withIdsProtected = text.replace(/\b(?:SRV|ORD)-\d{4}-\d{4,8}\b/gi, (match) => {
+    const idx = preserved.push(match) - 1;
+    return `__SAFEID_${idx}__`;
+  });
+
+  const redacted = withIdsProtected
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
     .replace(/\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/gi, '[gstin]')
     .replace(/(?:\+?\d[\d\s-]{8,14}\d)/g, '[phone]')
     .trim();
+
+  return redacted.replace(/__SAFEID_(\d+)__/g, (_, i) => preserved[Number(i)] ?? '');
 }
 
 async function sha256Hex(input: string): Promise<string> {
@@ -151,6 +168,14 @@ function buildPrompts(
     return {
       system: `You are SMARTTECH Support Assistant. ${langRule} Answer strictly from the provided FAQs. If the query contains a ticket like SRV-YYYY-NNNNNN, tell them to open Track Repair. Return ONLY valid JSON with keys: {"answer": string, "matchedFaqIds": string[], "detectedTicketNumber": string|null}.`,
       user: `Question: "${cleanQuery}"\nFAQs: ${JSON.stringify(faqs)}`,
+    };
+  }
+
+  if (task === 'cms_writer') {
+    return {
+      system:
+        'You are SMARTTECH Bilingual CMS Copywriter. Generate concise, accurate English and Tamil copy from the input topic or hardware specs. Return ONLY valid JSON with keys: {"titleEn": string, "titleTa": string, "bodyEn": string, "bodyTa": string}.',
+      user: `Topic / specs: "${cleanQuery}"`,
     };
   }
 
@@ -351,18 +376,25 @@ Deno.serve(async (req) => {
 
     if (
       !task ||
-      !['product_finder', 'repair_triage', 'faq_support', 'technician_copilot'].includes(task) ||
-      rawQuery.length < 2
+      ![
+        'product_finder',
+        'repair_triage',
+        'faq_support',
+        'technician_copilot',
+        'cms_writer',
+        'admin_stats',
+      ].includes(task) ||
+      (task !== 'admin_stats' && rawQuery.length < 2)
     ) {
       return jsonResponse({ error: 'Valid task and query (min 2 chars) are required' }, 400);
     }
 
-    // Staff-only gate for technician_copilot
+    // Staff-only / Admin-only gate for internal tasks
     let callerId: string | null = null;
     const authHeader = req.headers.get('Authorization');
-    if (task === 'technician_copilot') {
+    if (task === 'technician_copilot' || task === 'cms_writer' || task === 'admin_stats') {
       if (!authHeader) {
-        return jsonResponse({ error: 'Authorization required for technician copilot' }, 401);
+        return jsonResponse({ error: 'Authorization required for staff AI tools' }, 401);
       }
       const userClient = createClient(supabaseUrl, supabaseAnonKey, {
         global: { headers: { Authorization: authHeader } },
@@ -382,9 +414,53 @@ Deno.serve(async (req) => {
         .eq('id', user.id)
         .single();
       const roleObj = Array.isArray(profile?.roles) ? profile?.roles[0] : profile?.roles;
-      if (!profile?.is_active || !STAFF_ROLES.has(String(roleObj?.slug ?? ''))) {
+      const roleSlug = String(roleObj?.slug ?? '');
+      if (!profile?.is_active || !STAFF_ROLES.has(roleSlug)) {
         return jsonResponse({ error: 'Forbidden: Staff role required' }, 403);
       }
+      if (task === 'admin_stats' && !['super_admin', 'admin', 'manager'].includes(roleSlug)) {
+        return jsonResponse({ error: 'Forbidden: Admin or Manager role required' }, 403);
+      }
+    }
+
+    if (task === 'admin_stats') {
+      let purgedCount = 0;
+      if (body.purgeExpired) {
+        const { data: deleted } = await adminClient.rpc('cleanup_expired_ai_cache');
+        purgedCount = Number(deleted ?? 0);
+      }
+
+      const { data: rows } = await adminClient
+        .from('ai_cache')
+        .select('task, provider, hit_count, expires_at');
+
+      const nowMs = Date.now();
+      const allRows = rows ?? [];
+      const activeEntries = allRows.filter((r) => new Date(r.expires_at).getTime() > nowMs).length;
+      const totalHits = allRows.reduce((sum, r) => sum + Number(r.hit_count ?? 0), 0);
+      const byProvider: Record<string, number> = {};
+      for (const r of allRows) {
+        const p = String(r.provider || 'unknown');
+        byProvider[p] = (byProvider[p] ?? 0) + 1;
+      }
+
+      return jsonResponse({
+        provider: 'supabase-cache',
+        cached: false,
+        fallbackRequired: false,
+        result: {
+          totalEntries: allRows.length,
+          activeEntries,
+          totalCacheHits: totalHits,
+          purgedCount,
+          byProvider,
+          configuredFreeProviders: {
+            groq: Boolean(Deno.env.get('GROQ_API_KEY')),
+            gemini: Boolean(Deno.env.get('GEMINI_API_KEY')),
+            cloudflare: Boolean(Deno.env.get('CF_ACCOUNT_ID') && Deno.env.get('CF_API_TOKEN')),
+          },
+        },
+      });
     }
 
     const clientIp =
